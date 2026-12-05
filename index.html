@@ -1,33 +1,103 @@
-() => {
-  "use strict";
+create extension if not exists pgcrypto;
 
-  const STORAGE_LANG_KEY = "sc_ui_lang";
-  const STORAGE_SOUND_KEY = "sc_alert_sound";
-  const STORAGE_RESOLVED_KEY = "sc_resolved_alerts";
-  const FALLBACK_PHONE = "+77000000000";
-  const FEED_RENDER_LIMIT = 100;
-  const DEFAULT_SLOT_TIMES = ["09:00", "14:00", "20:00", "12:00", "18:00"];
+-- 1. checkins
+create table if not exists public.checkins (
+    id uuid primary key default gen_random_uuid(),
+    created_at timestamptz not null default now(),
+    senior_name text not null,
+    transcript text not null,
+    ai_reply text not null,
+    risk_level text not null check (risk_level in ('green', 'yellow', 'red')),
+    summary text not null,
+    meds_taken boolean null,
+    advice_for_family text not null,
+    speech_clarity text not null default 'clear' check (speech_clarity in ('clear', 'slightly_unclear', 'slurred')),
+    speech_notes text null,
+    staff_name text null,
+    emotional_state text null,
+    clinical_summary text null,
+    relative_alert_text text null,
+    detected_language text null
+);
 
-  const I18N = {
-    kk: {
-      pageTitle: "Senior Companion — Жақындарыңыздың жағдайын бақылау",
-      brandSubtitle: "Жақындарыңызға қамқорлық және медперсонал қолдауы",
-      loginTab: "Кіру",
-      signupTab: "Тіркелу",
-      emailLabel: "Электрондық пошта (Email)",
-      passwordLabel: "Құпиясөз",
-      passwordMinLabel: "Құпиясөз (кемі 6 таңба)",
-      loginBtn: "Жүйеге кіру",
-      chooseRoleLabel: "Кабинет рөлі",
-      roleRelativeTitle: "Туысқан",
-      roleRelativeHint: "Жақыныңыздың жағдайы, дәрілері және отбасылық кеңестер",
-      roleStaffTitle: "Медперсонал",
-      roleStaffHint: "Клиникалық бақылау, сценарийлер және науқастар тізімі",
-      fullNameLabel: "Аты-жөніңіз",
-      signupPatientLabel: "Қамқорлықтағы жанның аты",
-      signupBtn: "Тіркелу және кіру",
-      logoutBtn: "Шығу",
-      authCheckEmail:
-        "Тіркелу сәтті өтті! Егер поштаны растау қосулы болса, хатыңызды тексеріңіз, содан кейін жүйеге кіріңіз.",
-      authNoConfig: "web/config.js ішінде SUPABASE_URL және SUPABASE_KEY көрсетілмеген.",
-      staffPatientsLabel: "Науқастар:",
+alter table public.checkins
+    add column if not exists speech_clarity text not null default 'clear',
+    add column if not exists speech_notes text null,
+    add column if not exists staff_name text null,
+    add column if not exists emotional_state text null,
+    add column if not exists clinical_summary text null,
+    add column if not exists relative_alert_text text null,
+    add column if not exists detected_language text null;
+
+-- 2. care_plans
+create table if not exists public.care_plans (
+    id uuid primary key default gen_random_uuid(),
+    created_at timestamptz not null default now(),
+    staff_name text not null,
+    patient_name text not null,
+    scheduled_time text not null,
+    scenario_prompt text not null,
+    medication_list text null,
+    language text not null default 'kk' check (language in ('kk', 'ru')),
+    is_active boolean not null default true
+);
+
+alter table public.care_plans
+    add column if not exists language text not null default 'kk';
+
+-- 3. alert_contacts
+create table if not exists public.alert_contacts (
+    id uuid primary key default gen_random_uuid(),
+    created_at timestamptz not null default now(),
+    role text not null check (role in ('relative', 'staff')),
+    name text not null,
+    telegram_chat_id text not null,
+    preferred_language text not null default 'kk' check (preferred_language in ('kk', 'ru')),
+    is_active boolean not null default true
+);
+
+alter table public.alert_contacts
+    add column if not exists preferred_language text not null default 'kk';
+
+-- 4. Права, RLS и Realtime
+grant usage on schema public to anon, authenticated;
+grant select, insert on table public.checkins to anon, authenticated;
+grant select, insert, update, delete on table public.care_plans to anon, authenticated;
+grant select, insert, update, delete on table public.alert_contacts to anon, authenticated;
+
+alter table public.checkins enable row level security;
+alter table public.care_plans enable row level security;
+alter table public.alert_contacts enable row level security;
+
+drop policy if exists "Allow public read access to checkins" on public.checkins;
+create policy "Allow public read access to checkins"
+    on public.checkins for select to anon, authenticated using (true);
+
+drop policy if exists "Allow insert access to checkins" on public.checkins;
+create policy "Allow insert access to checkins"
+    on public.checkins for insert to anon, authenticated with check (true);
+
+drop policy if exists "Allow full access to care_plans" on public.care_plans;
+create policy "Allow full access to care_plans"
+    on public.care_plans for all to anon, authenticated using (true) with check (true);
+
+drop policy if exists "Allow full access to alert_contacts" on public.alert_contacts;
+create policy "Allow full access to alert_contacts"
+    on public.alert_contacts for all to anon, authenticated using (true) with check (true);
+
+alter table public.checkins replica identity full;
+alter table public.care_plans replica identity full;
+alter table public.alert_contacts replica identity full;
+
+do $$
+declare tbl text;
+begin
+    foreach tbl in array array['checkins', 'care_plans', 'alert_contacts'] loop
+        if not exists (
+            select 1 from pg_publication_tables
+            where pubname = 'supabase_realtime' and schemaname = 'public' and tablename = tbl
+        ) then
+            execute format('alter publication supabase_realtime add table public.%I', tbl);
+        end if;
+    end loop;
+end $$;
