@@ -1,24 +1,36 @@
-<!DOCTYPE html>
-<html lang="kk">
-<head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Senior Companion — Жақындарыңыздың жағдайын бақылау</title>
-  <meta
-    name="description"
-    content="Senior Companion — қарт адамдардың жағдайын бақылау жүйесі: туыстар мен медперсоналға арналған жеке кабинеттер (ҚАЗ / РУС)."
-  />
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link
-    href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700&display=swap"
-    rel="stylesheet"
-  />
-  <link rel="stylesheet" href="styles.css?v=11" />
-  <script src="supabase.min.js"></script>
-</head>
-<body>
-  <!-- Экран входа / регистрации (строго по Email и паролю) -->
+() => {
+  "use strict";
+
+  const STORAGE_LANG_KEY = "sc_ui_lang";
+  const STORAGE_SOUND_KEY = "sc_alert_sound";
+  const STORAGE_RESOLVED_KEY = "sc_resolved_alerts";
+  const FALLBACK_PHONE = "+77000000000";
+  const FEED_RENDER_LIMIT = 100;
+  const DEFAULT_SLOT_TIMES = ["09:00", "14:00", "20:00", "12:00", "18:00"];
+
+  const I18N = {
+    kk: {
+      pageTitle: "Senior Companion — Жақындарыңыздың жағдайын бақылау",
+      brandSubtitle: "Жақындарыңызға қамқорлық және медперсонал қолдауы",
+      loginTab: "Кіру",
+      signupTab: "Тіркелу",
+      emailLabel: "Электрондық пошта (Email)",
+      passwordLabel: "Құпиясөз",
+      passwordMinLabel: "Құпиясөз (кемі 6 таңба)",
+      loginBtn: "Жүйеге кіру",
+      chooseRoleLabel: "Кабинет рөлі",
+      roleRelativeTitle: "Туысқан",
+      roleRelativeHint: "Жақыныңыздың жағдайы, дәрілері және отбасылық кеңестер",
+      roleStaffTitle: "Медперсонал",
+      roleStaffHint: "Клиникалық бақылау, сценарийлер және науқастар тізімі",
+      fullNameLabel: "Аты-жөніңіз",
+      signupPatientLabel: "Қамқорлықтағы жанның аты",
+      signupBtn: "Тіркелу және кіру",
+      logoutBtn: "Шығу",
+      authCheckEmail:
+        "Тіркелу сәтті өтті! Егер поштаны растау қосулы болса, хатыңызды тексеріңіз, содан кейін жүйеге кіріңіз.",
+      authNoConfig: "web/config.js ішінде SUPABASE_URL және SUPABASE_KEY көрсетілмеген.",
+      staffPatientsLabel: "Науқастар:",>
   <div id="auth-screen" class="auth-screen">
     <div class="auth-card">
       <div class="auth-topbar">
