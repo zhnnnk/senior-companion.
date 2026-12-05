@@ -31,54 +31,6 @@
         "Тіркелу сәтті өтті! Егер поштаны растау қосулы болса, хатыңызды тексеріңіз, содан кейін жүйеге кіріңіз.",
       authNoConfig: "web/config.js ішінде SUPABASE_URL және SUPABASE_KEY көрсетілмеген.",
       staffPatientsLabel: "Науқастар:",
-        closeSettingsDrawer();
-      }
-    });
-  }
-  document.addEventListener("keydown", (event) => {
-    if (
-      event.key === "Escape" &&
-      els.settingsDrawerOverlay &&
-      els.settingsDrawerOverlay.classList.contains("is-open")
-    ) {
-      closeSettingsDrawer();
-    }
-  });
-
-  els.contactForm.addEventListener("submit", handleContactSubmit);
-  els.contactsList.addEventListener("click", (event) => {
-    const btn = event.target.closest("[data-contact-action]");
-    if (btn) handleContactAction(btn.dataset.contactAction, btn.dataset.id);
-  });
-
-  els.filterBtns.forEach((btn) => {
-    btn.addEventListener("click", () => {
-      state.filter = btn.dataset.filter || "all";
-      els.filterBtns.forEach((b) => {
-        const active = b === btn;
-        b.classList.toggle("active", active);
-        b.setAttribute("aria-selected", String(active));
-      });
-      renderFeed();
-    });
-  });
-
-  async function init() {
-    applyStaticTranslations();
-    const client = getSupabaseClient();
-    if (!client) {
-      showAuthScreen();
-      return;
-    }
-    try {
-      const { data } = await client.auth.getSession();
-      if (data && data.session && data.session.user) {
-        await enterAuthenticatedDashboard(data.session.user);
-      } else {
-        showAuthScreen();
-      }
-    } catch (_) {
-      showAuthScreen();
     }
   }
 
