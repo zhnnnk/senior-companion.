@@ -1,0 +1,450 @@
+<!DOCTYPE html>
+<html lang="kk">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Senior Companion — Жақындарыңыздың жағдайын бақылау</title>
+  <meta
+    name="description"
+    content="Senior Companion — қарт адамдардың жағдайын бақылау жүйесі: туыстар мен медперсоналға арналған жеке кабинеттер (ҚАЗ / РУС)."
+  />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="styles.css?v=11" />
+  <script src="supabase.min.js"></script>
+</head>
+<body>
+  <!-- Экран входа / регистрации (строго по Email и паролю) -->
+  <div id="auth-screen" class="auth-screen">
+    <div class="auth-card">
+      <div class="auth-topbar">
+        <div class="brand">
+          <div class="brand-mark" aria-hidden="true">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z" />
+            </svg>
+          </div>
+          <div class="brand-text">
+            <h1>Senior Companion</h1>
+            <p class="brand-subtitle" data-i18n="brandSubtitle">Жақындарыңызға қамқорлық және медперсонал қолдауы</p>
+          </div>
+        </div>
+
+        <div class="lang-switch" role="group" aria-label="Тіл / Язык">
+          <button class="lang-btn active" data-lang="kk" type="button">ҚАЗ</button>
+          <button class="lang-btn" data-lang="ru" type="button">РУС</button>
+        </div>
+      </div>
+
+      <div class="auth-tabs" role="tablist">
+        <button id="auth-tab-login" class="auth-tab active" type="button" role="tab" aria-selected="true" data-i18n="loginTab">Кіру</button>
+        <button id="auth-tab-signup" class="auth-tab" type="button" role="tab" aria-selected="false" data-i18n="signupTab">Тіркелу</button>
+      </div>
+
+      <div id="auth-message" class="auth-message hidden" role="status" aria-live="polite"></div>
+
+      <!-- Форма входа -->
+      <form id="login-form" class="auth-form">
+        <label class="field">
+          <span data-i18n="emailLabel">Электрондық пошта (Email)</span>
+          <input id="login-email" type="email" placeholder="name@example.com" autocomplete="email" required />
+        </label>
+        <label class="field">
+          <span data-i18n="passwordLabel">Құпиясөз</span>
+          <input id="login-password" type="password" placeholder="••••••••" autocomplete="current-password" required />
+        </label>
+
+        <div class="field">
+          <span data-i18n="chooseRoleLabel">Кабинет рөлі</span>
+          <div class="role-selector">
+            <label class="role-option">
+              <input type="radio" name="login-role" value="relative" checked />
+              <span class="role-option-box">
+                <strong data-i18n="roleRelativeTitle">Туысқан</strong>
+                <small data-i18n="roleRelativeHint">Жақыныңыздың жағдайы, дәрілері және отбасылық кеңестер</small>
+              </span>
+            </label>
+            <label class="role-option">
+              <input type="radio" name="login-role" value="staff" />
+              <span class="role-option-box">
+                <strong data-i18n="roleStaffTitle">Медперсонал</strong>
+                <small data-i18n="roleStaffHint">Клиникалық бақылау, сценарийлер және науқастар тізімі</small>
+              </span>
+            </label>
+          </div>
+        </div>
+
+        <button id="login-submit-btn" class="btn btn-primary btn-block" type="submit" data-i18n="loginBtn">Жүйеге кіру</button>
+      </form>
+
+      <!-- Форма регистрации -->
+      <form id="signup-form" class="auth-form hidden">
+        <div class="form-row-2">
+          <label class="field">
+            <span data-i18n="fullNameLabel">Аты-жөніңіз</span>
+            <input id="signup-fullname" type="text" placeholder="Динара Сейітова" required />
+          </label>
+          <label class="field">
+            <span data-i18n="signupPatientLabel">Қамқорлықтағы жанның аты (егер Email арқылы қосылса — бос қалдыруға болады)</span>
+            <input id="signup-patient" type="text" placeholder="Пациент аты / Имя пациента" />
+          </label>
+        </div>
+
+        <div class="form-row-2">
+          <label class="field">
+            <span data-i18n="emailLabel">Электрондық пошта (Email)</span>
+            <input id="signup-email" type="email" placeholder="name@example.com" autocomplete="email" required />
+          </label>
+          <label class="field">
+            <span data-i18n="passwordMinLabel">Құпиясөз (кемі 6 таңба)</span>
+            <input id="signup-password" type="password" minlength="6" placeholder="••••••••" autocomplete="new-password" required />
+          </label>
+        </div>
+
+        <div class="field">
+          <span data-i18n="chooseRoleLabel">Кабинет рөлі</span>
+          <div class="role-selector">
+            <label class="role-option">
+              <input type="radio" name="signup-role" value="relative" checked />
+              <span class="role-option-box">
+                <strong data-i18n="roleRelativeTitle">Туысқан</strong>
+                <small data-i18n="roleRelativeHint">Жақыныңыздың жағдайы, дәрілері және отбасылық кеңестер</small>
+              </span>
+            </label>
+            <label class="role-option">
+              <input type="radio" name="signup-role" value="staff" />
+              <span class="role-option-box">
+                <strong data-i18n="roleStaffTitle">Медперсонал</strong>
+                <small data-i18n="roleStaffHint">Клиникалық бақылау, сценарийлер және науқастар тізімі</small>
+              </span>
+            </label>
+          </div>
+        </div>
+
+        <button id="signup-submit-btn" class="btn btn-primary btn-block" type="submit" data-i18n="signupBtn">Тіркелу және кіру</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Основной личный кабинет (открывается только после входа) -->
+  <div id="dashboard-shell" class="app-shell hidden">
+    <!-- Экстренное оповещение (Supabase Realtime) -->
+    <div id="emergency-banner" class="emergency-banner" role="alert" aria-live="assertive" aria-hidden="true"></div>
+
+    <header class="topbar">
+      <div class="brand">
+        <div class="brand-mark" aria-hidden="true">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z" />
+          </svg>
+        </div>
+        <div class="brand-text">
+          <h1>Senior Companion</h1>
+          <p class="brand-subtitle" data-i18n="brandSubtitle">Жақындарыңызға қамқорлық және медперсонал қолдауы</p>
+        </div>
+      </div>
+
+      <div class="topbar-actions">
+        <div class="lang-switch" role="group" aria-label="Тіл / Язык">
+          <button class="lang-btn active" data-lang="kk" type="button">ҚАЗ</button>
+          <button class="lang-btn" data-lang="ru" type="button">РУС</button>
+        </div>
+
+        <button id="sound-toggle-btn" class="btn btn-ghost sound-toggle" type="button" aria-pressed="true" title="Звук оповещений">🔔</button>
+
+        <div id="connection-badge" class="connection-badge status-idle" role="status" aria-live="polite">
+          <span class="connection-dot" aria-hidden="true"></span>
+          <span id="connection-label">Баптауды күтуде</span>
+        </div>
+
+        <div class="user-pill">
+          <strong id="user-name-display">—</strong>
+          <span id="user-role-badge" class="time-chip">Туысқан</span>
+        </div>
+
+        <button id="settings-drawer-btn" class="btn btn-ghost" type="button" data-i18n="settingsDrawerBtn">⚙️ Баптаулар</button>
+
+        <button id="logout-btn" class="btn btn-ghost" type="button" data-i18n="logoutBtn">Шығу</button>
+      </div>
+    </header>
+
+    <main class="main-content">
+      <!-- Панель выбора подопечных (только для роли Медперсонал) -->
+      <section id="staff-patients-bar" class="patients-bar hidden" aria-label="Қамқорлықтағы науқастар тізімі">
+        <span class="patients-bar-label" data-i18n="staffPatientsLabel">Науқастар:</span>
+        <div id="staff-patients-list" class="patients-chips"></div>
+      </section>
+
+      <!-- Главный индикатор текущего статуса дня -->
+      <section id="day-status-card" class="day-status-card tone-neutral" aria-live="polite">
+        <div class="day-status-left">
+          <span class="section-eyebrow" data-i18n="dayStatusEyebrow">Күннің ағымдағы мәртебесі</span>
+          <div class="day-status-headline">
+            <span id="day-status-emoji" class="status-emoji" aria-hidden="true">⚪</span>
+            <h2 id="day-status-title">Бүгін деректер жоқ</h2>
+          </div>
+          <p id="day-status-description" class="day-status-description">—</p>
+          <div id="patient-contact-actions" class="patient-contact-actions hidden"></div>
+        </div>
+
+        <div class="day-status-meta">
+          <div class="meta-item">
+            <span class="meta-label" data-i18n="patientLabel">Қамқорлықтағы жан</span>
+            <strong id="senior-name-display">—</strong>
+          </div>
+          <div class="meta-item">
+            <span class="meta-label" data-i18n="lastContactLabel">Соңғы байланыс</span>
+            <strong id="last-contact-display">—</strong>
+          </div>
+        </div>
+      </section>
+
+      <!-- Счётчики за сегодня -->
+      <section class="metrics-grid" aria-label="Бүгінгі көрсеткіштер">
+        <article class="metric-card">
+          <div class="metric-header">
+            <span class="metric-label" data-i18n="medsTodayLabel">Бүгін дәрі қабылдау</span>
+            <span class="metric-icon" aria-hidden="true">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="m10.5 20.5 10-10a4.95 4.95 0 1 0-7-7l-10 10a4.95 4.95 0 1 0 7 7Z" />
+                <path d="m8.5 8.5 7 7" />
+              </svg>
+            </span>
+          </div>
+          <div id="meds-status-value" class="metric-value">Дерек жоқ</div>
+          <p id="meds-status-note" class="metric-note">—</p>
+        </article>
+
+        <article class="metric-card">
+          <div class="metric-header">
+            <span class="metric-label" data-i18n="checkinsTodayLabel">Бүгінгі чек-ин саны</span>
+            <span class="metric-icon" aria-hidden="true">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z" />
+              </svg>
+            </span>
+          </div>
+          <div id="today-count-value" class="metric-value">0</div>
+          <p id="today-count-note" class="metric-note">—</p>
+        </article>
+
+        <article id="week-trend-card" class="metric-card week-trend-card">
+          <div class="metric-header">
+            <span class="metric-label" data-i18n="weekTrendTitle">Динамика состояния за неделю</span>
+            <span id="week-trend-total" class="count-pill">0</span>
+          </div>
+          <div id="week-trend-chart" class="week-chart" role="list"></div>
+          <div class="week-legend" aria-hidden="true">
+            <span><i class="dot dot-green"></i><span data-i18n="riskGreen">Норма</span></span>
+            <span><i class="dot dot-yellow"></i><span data-i18n="riskYellow">Внимание</span></span>
+            <span><i class="dot dot-red"></i><span data-i18n="riskRed">Тревога</span></span>
+          </div>
+          <div id="week-trend-tooltip" class="week-tooltip hidden" role="tooltip"></div>
+        </article>
+      </section>
+
+      <!-- Панели управления -->
+      <section id="management-grid" class="management-grid" aria-label="Басқару панельдері">
+        <!-- 1. Сценарии и расписание медперсонала (скрыто для роли relative) -->
+        <div id="care-plans-panel" class="panel-card">
+          <div class="panel-header">
+            <div>
+              <h2 data-i18n="carePlansTitle">Медперсонал сценарийлері мен кестесі</h2>
+              <p class="panel-subtitle" data-i18n="carePlansSubtitle">Бот Алматы уақытымен (Asia/Almaty) дауыстық және мәтіндік сұрау жібереді.</p>
+            </div>
+            <span id="care-plans-count" class="count-pill">0</span>
+          </div>
+
+          <form id="care-plan-form" class="compact-form">
+            <input type="hidden" id="plan-edit-id" value="" />
+            <div class="form-row-2">
+              <label class="field">
+                <span data-i18n="staffNameLabel">Дәрігер / мейірбике</span>
+                <input id="plan-staff-input" type="text" placeholder="Др. Әлиева А.С." required />
+              </label>
+              <label class="field">
+                <span data-i18n="patientNameLabel">Қамқорлықтағы жан</span>
+                <input id="plan-patient-input" type="text" placeholder="Айгүл апа" required />
+              </label>
+            </div>
+
+            <div class="form-row-2">
+              <label class="field">
+                <span data-i18n="patientChatIdLabel">Қамқорлықтағы жанның Telegram ID-і</span>
+                <input id="plan-patient-chatid-input" type="text" placeholder="Мысалы: 512345678" required />
+              </label>
+              <label class="field">
+                <span data-i18n="languageLabel">Сценарий тілі</span>
+                <select id="plan-lang-input">
+                  <option value="kk" selected>Қазақша (kk)</option>
+                  <option value="ru">Русский (ru)</option>
+                </select>
+              </label>
+            </div>
+
+            <div class="form-row-2">
+              <label class="field">
+                <span data-i18n="patientPhoneLabel">Телефон подопечного</span>
+                <input id="plan-patient-phone-input" type="tel" placeholder="+7 700 000 00 00" autocomplete="off" />
+              </label>
+              <label class="field">
+                <span data-i18n="patientTelegramLabel">Telegram username / ссылка</span>
+                <input id="plan-patient-telegram-input" type="text" placeholder="@username или https://t.me/username" autocomplete="off" />
+              </label>
+            </div>
+
+            <!-- Динамические временные слоты (09:00, 14:00, 20:00 ...) -->
+            <div id="plan-slots-container" class="slots-container"></div>
+
+            <div class="form-actions-between">
+              <button id="add-plan-slot-btn" class="btn btn-secondary" type="button" data-i18n="addSlotBtn">+ Уақыт қосу</button>
+              <div class="form-actions">
+                <button id="plan-cancel-edit-btn" class="btn btn-ghost hidden" type="button" data-i18n="cancelBtn">Бас тарту</button>
+                <button id="plan-submit-btn" class="btn btn-primary" type="submit" data-i18n="savePlanBtn">Тағайындауды сақтау</button>
+              </div>
+            </div>
+          </form>
+
+          <div id="care-plans-list" class="entity-list"></div>
+        </div>
+      </section>
+
+      <!-- Лента последних отчётов -->
+      <section class="feed-section" aria-label="Соңғы есептер лентасы">
+        <div class="feed-toolbar">
+          <div class="feed-title-group">
+            <h2 data-i18n="feedTitle">Соңғы есептер лентасы</h2>
+            <span id="feed-total-count" class="count-pill">0</span>
+          </div>
+
+          <div class="feed-controls">
+            <div class="filter-group" role="tablist" aria-label="Қауіп деңгейі бойынша сүзгі">
+              <button class="filter-btn active" data-filter="all" type="button" role="tab" aria-selected="true" data-i18n="filterAll">Барлығы</button>
+              <button class="filter-btn" data-filter="red" type="button" role="tab" aria-selected="false" data-i18n="filterRed">🔴 Дабыл</button>
+              <button class="filter-btn" data-filter="yellow" type="button" role="tab" aria-selected="false" data-i18n="filterYellow">🟡 Назар</button>
+              <button class="filter-btn" data-filter="green" type="button" role="tab" aria-selected="false" data-i18n="filterGreen">🟢 Қалыпты</button>
+            </div>
+          </div>
+        </div>
+
+        <div id="realtime-toast" class="realtime-toast hidden" role="status" aria-live="polite"></div>
+
+        <div id="reports-feed" class="reports-feed"></div>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <p data-i18n="footerNote">
+        Senior Companion · Кеңестер <a href="https://memini.ru" target="_blank" rel="noopener noreferrer">memini.ru</a> білім базасы негізінде жасалады және дәрігердің кеңесін алмастырмайды.
+      </p>
+    </footer>
+  </div>
+
+  <!-- Выдвижная боковая панель настроек справа (Slide-over Drawer) -->
+  <div id="settings-drawer-overlay" class="drawer-overlay" aria-hidden="true">
+    <aside
+      id="settings-drawer"
+      class="drawer-panel"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="settings-drawer-title"
+    >
+      <div class="drawer-header">
+        <h2 id="settings-drawer-title" data-i18n="drawerTitle">⚙️ Баптаулар</h2>
+        <button id="settings-drawer-close" class="drawer-close-btn" type="button" aria-label="Жабу / Закрыть">✕</button>
+      </div>
+
+      <div class="drawer-body">
+        <!-- Раздел 1: Привязка родственников / получателей -->
+        <section class="drawer-section" aria-labelledby="contacts-panel-title">
+          <div class="panel-header">
+            <div>
+              <h3 id="contacts-panel-title" data-i18n="drawerContactsTitle">Туысқандарды / алушыларды байланыстыру</h3>
+              <p id="contacts-panel-subtitle" class="panel-subtitle" data-i18n="drawerContactsSubtitle">Туыстары мен медперсонал 🟡 Назар және 🔴 Дабыл кезінде хабарлама алады.</p>
+            </div>
+            <span id="contacts-count" class="count-pill">0</span>
+          </div>
+
+          <form id="contact-form" class="compact-form">
+            <label id="contact-role-field" class="field">
+              <span data-i18n="contactRoleLabel">Алушы рөлі</span>
+              <select id="contact-role-input">
+                <option value="relative" data-i18n="roleRelativeOpt">Туысы (қамқор қорытынды)</option>
+                <option value="staff" data-i18n="roleStaffOpt">Медперсонал (клиникалық қорытынды)</option>
+              </select>
+            </label>
+
+            <label class="field">
+              <span data-i18n="contactNameLabel">Аты-жөні</span>
+              <input id="contact-name-input" type="text" placeholder="Динара (қызы)" required />
+            </label>
+
+            <label class="field">
+              <span data-i18n="contactPatientLabel">Қамқорлықтағы жан (пациент)</span>
+              <input id="contact-patient-input" type="text" placeholder="Айгүл апа (немесе *)" required />
+            </label>
+
+            <label class="field">
+              <span data-i18n="contactChatIdOptionalLabel">Telegram Chat ID (міндетті емес)</span>
+              <input id="contact-chatid-input" type="text" placeholder="Мысалы: 512345678" />
+            </label>
+
+            <label class="field">
+              <span data-i18n="contactEmailOptionalLabel">Сайтқа кіруге арналған Email (міндетті емес)</span>
+              <input id="contact-email-input" type="email" placeholder="family@mail.kz" />
+            </label>
+
+            <div id="contact-validation-msg" class="auth-message is-error hidden" role="alert"></div>
+
+            <div class="form-actions">
+              <button class="btn btn-primary btn-block" type="submit" data-i18n="addContactBtn">Алушыны қосу</button>
+            </div>
+          </form>
+
+          <div id="contacts-list" class="entity-list"></div>
+        </section>
+
+        <!-- Раздел 2: Уведомления и Telegram-бот -->
+        <section class="drawer-section" aria-labelledby="drawer-bot-title">
+          <div class="panel-header">
+            <div>
+              <h3 id="drawer-bot-title" data-i18n="drawerBotTitle">Хабарламалар және Telegram-бот</h3>
+              <p class="panel-subtitle" data-i18n="drawerBotSubtitle">Жаңа хабарламалар тілін таңдап, Telegram Chat ID алу үшін ботты іске қосыңыз.</p>
+            </div>
+          </div>
+
+          <label class="field">
+            <span data-i18n="contactLangLabel">Хабарлама тілі</span>
+            <select id="contact-lang-input">
+              <option value="kk" selected>Қазақша (kk)</option>
+              <option value="ru">Русский (ru)</option>
+            </select>
+          </label>
+
+          <div class="info-hint" data-i18n="chatIdHint">
+            <strong>Telegram Chat ID</strong> білу үшін ботты ашып, <code>/start</code> командасын жіберіңіз — бот бірден сіздің нөміріңізді жібереді.
+          </div>
+
+          <a
+            id="open-telegram-bot-link"
+            class="btn btn-secondary btn-block drawer-bot-link"
+            href="https://t.me/senior_companion_ai_bot?start=connect"
+            target="_blank"
+            rel="noopener noreferrer"
+            data-i18n="openBotBtn"
+          >
+            ✈️ Telegram-ботты ашу (/start)
+          </a>
+        </section>
+      </div>
+    </aside>
+  </div>
+
+  <script src="config.js?v=11"></script>
+  <script src="app.js?v=11"></script>
+</body>
+</html>
