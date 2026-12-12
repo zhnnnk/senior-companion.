@@ -114,7 +114,9 @@
       archiveToggleLabel: "Архив",
       archivePatientBtn: "Архивке жіберу",
       restorePatientBtn: "Қалпына келтіру",
-      deletePatientBtn: "Пациентті жою",
+      deletePatientBtn: "Біржола жою",
+      clinicCodeLabel: "Клиниканың кіру коды («Шипагер Плюс» МО)",
+      clinicCodeInvalid: "Медперсоналдың кіру коды қате. Клиника әкімшісінен код сұраңыз.",
       noArchivedPatients: "Архивте науқастар жоқ.",
       toastPatientArchived: "Науқас архивке жіберілді, бот хабарламалары өшірілді",
       toastPatientRestored: "Науқас белсенді бақылауға қайтарылды",
@@ -341,7 +343,9 @@
       archiveToggleLabel: "Архив",
       archivePatientBtn: "В архив",
       restorePatientBtn: "Восстановить",
-      deletePatientBtn: "Удалить пациента",
+      deletePatientBtn: "Удалить навсегда",
+      clinicCodeLabel: "Код доступа клиники (МЦ «Шипагер Плюс»)",
+      clinicCodeInvalid: "Неверный код доступа медперсонала. Запросите код у администратора клиники.",
       noArchivedPatients: "В архиве пока нет пациентов.",
       toastPatientArchived: "Пациент переведён в архив, рассылки бота отключены",
       toastPatientRestored: "Пациент восстановлен в активный список",
@@ -603,7 +607,10 @@
     loginPassword: document.getElementById("login-password"),
     signupForm: document.getElementById("signup-form"),
     signupFullname: document.getElementById("signup-fullname"),
+    signupPatientField: document.getElementById("signup-patient-field"),
     signupPatient: document.getElementById("signup-patient"),
+    signupClinicCodeField: document.getElementById("signup-clinic-code-field"),
+    signupClinicCode: document.getElementById("signup-clinic-code"),
     signupEmail: document.getElementById("signup-email"),
     signupPassword: document.getElementById("signup-password"),
 
@@ -612,6 +619,7 @@
     connectionLabel: document.getElementById("connection-label"),
     userNameDisplay: document.getElementById("user-name-display"),
     userRoleBadge: document.getElementById("user-role-badge"),
+    userClinicBadge: document.getElementById("user-clinic-badge"),
     settingsDrawerBtn: document.getElementById("settings-drawer-btn"),
     settingsDrawerBtnLabel: document.getElementById("settings-drawer-btn-label"),
     settingsDrawerTitle: document.getElementById("settings-drawer-title"),
@@ -774,6 +782,26 @@
     els.authMessage.textContent = "";
   }
 
+  const STAFF_CLINIC_CODE = "SHIPAGER2026";
+
+  function syncSignupRoleFields() {
+    if (!els.signupForm || !els.signupPatientField || !els.signupPatient) return;
+    const roleNode = els.signupForm.querySelector('input[name="signup-role"]:checked');
+    const isStaffRole = Boolean(roleNode && roleNode.value === "staff");
+    els.signupPatientField.classList.toggle("hidden", isStaffRole);
+    els.signupPatient.required = !isStaffRole;
+    if (isStaffRole) {
+      els.signupPatient.value = "";
+    }
+    if (els.signupClinicCodeField && els.signupClinicCode) {
+      els.signupClinicCodeField.classList.toggle("hidden", !isStaffRole);
+      els.signupClinicCode.required = isStaffRole;
+      if (!isStaffRole) {
+        els.signupClinicCode.value = "";
+      }
+    }
+  }
+
   function switchAuthTab(mode) {
     state.authMode = mode;
     clearAuthMessage();
@@ -784,6 +812,7 @@
     els.authTabSignup.setAttribute("aria-selected", String(!isLogin));
     els.loginForm.classList.toggle("hidden", !isLogin);
     els.signupForm.classList.toggle("hidden", isLogin);
+    if (!isLogin) syncSignupRoleFields();
   }
 
   // Динамические слоты времени в форме расписания медперсонала
@@ -911,6 +940,9 @@
       els.userNameDisplay.textContent = state.profile.full_name || state.user?.email || "—";
       els.userRoleBadge.textContent = staff ? t("roleStaffChip") : t("roleRelativeChip");
       els.userRoleBadge.className = `time-chip ${staff ? "role-chip-staff" : "role-chip-relative"}`;
+      if (els.userClinicBadge) {
+        els.userClinicBadge.classList.toggle("hidden", !staff);
+      }
     }
   }
 
@@ -1862,7 +1894,10 @@
       els.medcardArchiveBtn.disabled = !patientName;
     }
     if (els.medcardDeleteBtn) {
-      els.medcardDeleteBtn.disabled = !patientName;
+      const canDeletePermanently =
+        staff && Boolean(state.showArchivedPatients) && archived && Boolean(patientName);
+      els.medcardDeleteBtn.classList.toggle("hidden", !canDeletePermanently);
+      els.medcardDeleteBtn.disabled = !canDeletePermanently;
     }
   }
 
@@ -2615,9 +2650,18 @@
     const roleNode = els.signupForm.querySelector('input[name="signup-role"]:checked');
     const role = roleNode ? roleNode.value : "relative";
     const full_name = els.signupFullname.value.trim();
-    const patient_name = els.signupPatient.value.trim();
+    const patient_name = role === "staff" ? "*" : els.signupPatient.value.trim();
     const email = els.signupEmail.value.trim();
     const password = els.signupPassword.value;
+
+    if (role === "staff") {
+      const enteredCode = String(els.signupClinicCode?.value || "").trim().toUpperCase();
+      if (enteredCode !== STAFF_CLINIC_CODE) {
+        showAuthMessage(t("clinicCodeInvalid"), true);
+        if (els.signupClinicCode) els.signupClinicCode.focus();
+        return;
+      }
+    }
 
     try {
       const { data, error } = await client.auth.signUp({
@@ -3083,8 +3127,13 @@
     });
   });
 
+  els.signupForm.querySelectorAll('input[name="signup-role"]').forEach((radio) => {
+    radio.addEventListener("change", syncSignupRoleFields);
+  });
+
   async function init() {
     applyStaticTranslations();
+    syncSignupRoleFields();
     syncPlanScheduleModeUi();
     updateSoundToggleUi();
     switchTab("home");

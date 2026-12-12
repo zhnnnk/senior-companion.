@@ -2131,3 +2131,18 @@ body.drawer-open {
   border-color: #d92d38;
   color: #ffffff;
 }
+
+
+/* Подпись пилотной клиники в шапке медперсонала */
+.clinic-badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 3px 9px;
+  border-radius: 999px;
+  background: #f0fdf4;
+  border: 1px solid #bbf7d0;
+  color: #166534;
+  font-size: 0.76rem;
+  font-weight: 700;
+  white-space: nowrap;
+}

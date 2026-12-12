@@ -14,7 +14,7 @@
     href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700&display=swap"
     rel="stylesheet"
   />
-  <link rel="stylesheet" href="styles.css?v=16" />
+  <link rel="stylesheet" href="styles.css?v=17" />
   <script src="supabase.min.js"></script>
 </head>
 <body>
@@ -68,9 +68,13 @@
             <span data-i18n="fullNameLabel">Аты-жөніңіз</span>
             <input id="signup-fullname" type="text" placeholder="Динара Сейітова" required />
           </label>
-          <label class="field">
-            <span data-i18n="signupPatientLabel">Қамқорлықтағы жанның аты (егер Email арқылы қосылса — бос қалдыруға болады)</span>
-            <input id="signup-patient" type="text" placeholder="Пациент аты / Имя пациента" />
+          <label id="signup-patient-field" class="field">
+            <span data-i18n="signupPatientLabel">Қамқорлықтағы жанның аты</span>
+            <input id="signup-patient" type="text" placeholder="Пациент аты / Имя пациента" required />
+          </label>
+          <label id="signup-clinic-code-field" class="field hidden">
+            <span data-i18n="clinicCodeLabel">Клиниканың кіру коды («Шипагер Плюс» МО)</span>
+            <input id="signup-clinic-code" type="text" placeholder="SHIPAGER2026" autocomplete="off" />
           </label>
         </div>
 
@@ -149,6 +153,7 @@
         <div class="user-pill">
           <strong id="user-name-display">—</strong>
           <span id="user-role-badge" class="time-chip">Туысқан</span>
+          <span id="user-clinic-badge" class="clinic-badge hidden">МЦ «Шипагер Плюс»</span>
         </div>
 
         <button id="settings-drawer-btn" class="btn btn-ghost btn-with-icon" type="button">
@@ -393,7 +398,7 @@
             <div id="medcard-staff-actions" class="medcard-staff-actions hidden">
               <button id="medcard-edit-btn" class="btn btn-secondary" type="button" data-i18n="medcardEditBtn">Өңдеу</button>
               <button id="medcard-archive-btn" class="btn btn-ghost" type="button" data-i18n="archivePatientBtn">Архивке жіберу</button>
-              <button id="medcard-delete-btn" class="btn btn-danger-outline" type="button" data-i18n="deletePatientBtn">Пациентті жою</button>
+              <button id="medcard-delete-btn" class="btn btn-danger-outline hidden" type="button" data-i18n="deletePatientBtn">Біржола жою</button>
             </div>
           </div>
 
@@ -653,7 +658,7 @@
     </div>
   </div>
 
-  <script src="config.js?v=13"></script>
-  <script src="app.js?v=16"></script>
+  <script src="config.js?v=17"></script>
+  <script src="app.js?v=17"></script>
 </body>
 </html>
