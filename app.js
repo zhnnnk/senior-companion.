@@ -111,7 +111,16 @@
       accessBtnStaff: "Пациенттер және туыстар",
       drawerTitle: "Туыстар",
       youBadge: "Сіз",
-      medcardSelectPatientLabel: "Науқасты таңдау:",
+      archiveToggleLabel: "Архив",
+      archivePatientBtn: "Архивке жіберу",
+      restorePatientBtn: "Қалпына келтіру",
+      deletePatientBtn: "Пациентті жою",
+      noArchivedPatients: "Архивте науқастар жоқ.",
+      toastPatientArchived: "Науқас архивке жіберілді, бот хабарламалары өшірілді",
+      toastPatientRestored: "Науқас белсенді бақылауға қайтарылды",
+      deletePatientConfirm:
+        "«{name}» науқасын және оның барлық тарихын, еске салулары мен байланыстарын толық жоюға сенімдісіз бе?",
+      toastPatientDeleted: "Науқас және оның барлық тарихы жойылды",
       tabHome: "Басты бет",
       tabMedcard: "Медкарта",
       tabHistory: "Тарих",
@@ -329,7 +338,16 @@
       accessBtnStaff: "Пациенты и родственники",
       drawerTitle: "Родственники",
       youBadge: "Вы",
-      medcardSelectPatientLabel: "Выбрать пациента:",
+      archiveToggleLabel: "Архив",
+      archivePatientBtn: "В архив",
+      restorePatientBtn: "Восстановить",
+      deletePatientBtn: "Удалить пациента",
+      noArchivedPatients: "В архиве пока нет пациентов.",
+      toastPatientArchived: "Пациент переведён в архив, рассылки бота отключены",
+      toastPatientRestored: "Пациент восстановлен в активный список",
+      deletePatientConfirm:
+        "Вы уверены, что хотите удалить пациента «{name}» и всю его историю, напоминания и привязки?",
+      toastPatientDeleted: "Пациент и вся его история удалены",
       tabHome: "Главная",
       tabMedcard: "Медкарта",
       tabHistory: "История",
@@ -491,7 +509,26 @@
     profilePatients: [],
     medicalCards: {},
     pendingPhotoDataUrl: "",
+    showArchivedPatients: false,
+    localArchivedPatients: loadLocalArchivedPatients(),
   };
+
+  const STORAGE_ARCHIVED_KEY = "sc_archived_patients_v1";
+
+  function loadLocalArchivedPatients() {
+    try {
+      const parsed = JSON.parse(safeStorageGet("sc_archived_patients_v1") || "{}");
+      return parsed && typeof parsed === "object" ? parsed : {};
+    } catch (_) {
+      return {};
+    }
+  }
+
+  function saveLocalArchivedPatients() {
+    try {
+      safeStorageSet(STORAGE_ARCHIVED_KEY, JSON.stringify(state.localArchivedPatients || {}));
+    } catch (_) {}
+  }
 
   function loadLocalResolutions() {
     try {
@@ -585,6 +622,8 @@
 
     staffPatientsBar: document.getElementById("staff-patients-bar"),
     staffPatientSearch: document.getElementById("staff-patient-search"),
+    staffArchiveToggleBtn: document.getElementById("staff-archive-toggle-btn"),
+    staffArchiveCount: document.getElementById("staff-archive-count"),
     staffPatientsList: document.getElementById("staff-patients-list"),
 
     navTabs: Array.from(document.querySelectorAll(".nav-tab")),
@@ -595,8 +634,6 @@
     planDateField: document.getElementById("plan-date-field"),
     planDateInput: document.getElementById("plan-date-input"),
 
-    medcardStaffSelectorBar: document.getElementById("medcard-staff-selector-bar"),
-    medcardPatientSelect: document.getElementById("medcard-patient-select"),
     medcardPhotoImg: document.getElementById("medcard-photo-img"),
     medcardPhotoInitials: document.getElementById("medcard-photo-initials"),
     medcardFullname: document.getElementById("medcard-fullname"),
@@ -604,6 +641,8 @@
     medcardBloodType: document.getElementById("medcard-blood-type"),
     medcardStaffActions: document.getElementById("medcard-staff-actions"),
     medcardEditBtn: document.getElementById("medcard-edit-btn"),
+    medcardArchiveBtn: document.getElementById("medcard-archive-btn"),
+    medcardDeleteBtn: document.getElementById("medcard-delete-btn"),
     medcardReadonlyGrid: document.getElementById("medcard-readonly-grid"),
     medcardAllergies: document.getElementById("medcard-allergies"),
     medcardChronic: document.getElementById("medcard-chronic"),
@@ -1002,11 +1041,25 @@
     return rows.filter(checkinAllowedForCurrentUser);
   }
 
+  function isPatientArchived(patientName) {
+    const key = normalizePatientKey(patientName);
+    if (!key) return false;
+    const card = state.medicalCards && state.medicalCards[key];
+    if (card && typeof card.is_archived === "boolean") return card.is_archived;
+    return Boolean(state.localArchivedPatients && state.localArchivedPatients[key]);
+  }
+
   function getScopedCheckins() {
     if (!isStaff()) {
       return state.checkins.filter(checkinAllowedForCurrentUser);
     }
-    if (state.selectedPatient === "all") return state.checkins;
+    if (state.selectedPatient === "all") {
+      return state.checkins.filter((c) =>
+        state.showArchivedPatients
+          ? isPatientArchived(c.senior_name)
+          : !isPatientArchived(c.senior_name)
+      );
+    }
     return state.checkins.filter((c) => matchesSelectedPatient(c.senior_name));
   }
 
@@ -1040,7 +1093,7 @@
     return 0;
   }
 
-  function collectUniquePatients() {
+  function collectUniquePatients(mode = "active") {
     const byKey = new Map();
     const addName = (raw) => {
       const clean = String(raw || "").trim();
@@ -1053,8 +1106,15 @@
     state.checkins.forEach((c) => addName(c.senior_name));
     Object.values(state.medicalCards || {}).forEach((card) => addName(card?.patient_name));
 
+    let list = Array.from(byKey.values());
+    if (mode === "active") {
+      list = list.filter((name) => !isPatientArchived(name));
+    } else if (mode === "archived") {
+      list = list.filter((name) => isPatientArchived(name));
+    }
+
     const locale = state.lang === "ru" ? "ru" : "kk";
-    return Array.from(byKey.values()).sort((a, b) => {
+    return list.sort((a, b) => {
       const scoreDiff =
         alertPriorityScore(getPatientActiveAlertLevel(b)) -
         alertPriorityScore(getPatientActiveAlertLevel(a));
@@ -1083,11 +1143,24 @@
 
   function renderStaffPatientsBar() {
     if (!isStaff()) return;
-    const allList = collectUniquePatients();
+    const activeList = collectUniquePatients("active");
+    const archivedList = collectUniquePatients("archived");
+
+    if (els.staffArchiveCount) {
+      els.staffArchiveCount.textContent = String(archivedList.length);
+    }
+    if (els.staffArchiveToggleBtn) {
+      els.staffArchiveToggleBtn.classList.toggle("is-active", Boolean(state.showArchivedPatients));
+      els.staffArchiveToggleBtn.setAttribute("aria-pressed", String(Boolean(state.showArchivedPatients)));
+    }
+
+    const allList = state.showArchivedPatients ? archivedList : activeList;
 
     if (allList.length === 0) {
       state.selectedPatient = "all";
-      els.staffPatientsList.innerHTML = `<span class="entity-meta">${t("noPatientsYet")}</span>`;
+      els.staffPatientsList.innerHTML = `<span class="entity-meta">${
+        state.showArchivedPatients ? t("noArchivedPatients") : t("noPatientsYet")
+      }</span>`;
       return;
     }
 
@@ -1101,12 +1174,19 @@
     const q = String(state.patientSearch || "").trim().toLowerCase();
     const visibleList = q ? allList.filter((name) => name.toLowerCase().includes(q)) : allList;
 
+    const allBtnHtml = state.showArchivedPatients
+      ? ""
+      : `<button class="patient-chip ${state.selectedPatient === "all" ? "active" : ""}" data-patient="all" type="button">${t("allPatientsBtn")} (${allList.length})</button>`;
+
     els.staffPatientsList.innerHTML = [
-      `<button class="patient-chip ${state.selectedPatient === "all" ? "active" : ""}" data-patient="all" type="button">${t("allPatientsBtn")} (${allList.length})</button>`,
+      allBtnHtml,
       ...visibleList.map((name) => {
         const isActive =
           state.selectedPatient !== "all" &&
           normalizePatientKey(state.selectedPatient) === normalizePatientKey(name);
+        if (state.showArchivedPatients) {
+          return `<button class="patient-chip${isActive ? " active" : ""}" data-patient="${escapeHtml(name)}" type="button">📦 ${escapeHtml(name)}</button>`;
+        }
         const alertLevel = getPatientActiveAlertLevel(name);
         const alertClass =
           alertLevel === "red"
@@ -1117,7 +1197,9 @@
         const prefix = alertLevel === "red" ? "🔴 " : alertLevel === "yellow" ? "🟡 " : "";
         return `<button class="patient-chip${isActive ? " active" : ""}${alertClass}" data-patient="${escapeHtml(name)}" type="button">${prefix}${escapeHtml(name)}</button>`;
       }),
-    ].join("");
+    ]
+      .filter(Boolean)
+      .join("");
   }
 
   function saveLocalResolutions() {
@@ -1756,30 +1838,15 @@
   function renderMedcard() {
     if (!els.medcardFullname) return;
     const staff = isStaff();
-    const patientList = staff ? collectUniquePatients() : [];
     const patientName = getActivePatientNameForCard();
-
-    if (els.medcardStaffSelectorBar && els.medcardPatientSelect) {
-      els.medcardStaffSelectorBar.classList.toggle("hidden", !staff || patientList.length === 0);
-      if (staff && patientList.length > 0) {
-        els.medcardPatientSelect.innerHTML = patientList
-          .map((name) => {
-            const alertLevel = getPatientActiveAlertLevel(name);
-            const prefix = alertLevel === "red" ? "🔴 " : alertLevel === "yellow" ? "🟡 " : "";
-            const selected =
-              normalizePatientKey(name) === normalizePatientKey(patientName) ? " selected" : "";
-            return `<option value="${escapeHtml(name)}"${selected}>${prefix}${escapeHtml(name)}</option>`;
-          })
-          .join("");
-      }
-    }
+    const archived = isPatientArchived(patientName);
 
     const card = getMedcardForPatient(patientName) || {};
     const displayName = card.full_name || patientName || t("defaultSenior");
     const fallback = t("medcardNotSpecified");
 
     setPhotoAvatar(els.medcardPhotoImg, els.medcardPhotoInitials, card.photo_url, displayName);
-    els.medcardFullname.textContent = displayName;
+    els.medcardFullname.textContent = archived ? `📦 ${displayName}` : displayName;
     els.medcardAge.textContent = card.age ? String(card.age) : "—";
     els.medcardBloodType.textContent = card.blood_type || "—";
     els.medcardAllergies.textContent = card.allergies || fallback;
@@ -1790,6 +1857,104 @@
     if (els.medcardStaffActions) {
       els.medcardStaffActions.classList.toggle("hidden", !staff);
     }
+    if (els.medcardArchiveBtn) {
+      els.medcardArchiveBtn.textContent = archived ? t("restorePatientBtn") : t("archivePatientBtn");
+      els.medcardArchiveBtn.disabled = !patientName;
+    }
+    if (els.medcardDeleteBtn) {
+      els.medcardDeleteBtn.disabled = !patientName;
+    }
+  }
+
+  async function handleToggleArchivePatient() {
+    if (!isStaff()) return;
+    const patientName = getActivePatientNameForCard();
+    if (!patientName) return;
+    const key = normalizePatientKey(patientName);
+    const nextArchived = !isPatientArchived(patientName);
+
+    // 1. Локальное обновление (работает сразу, даже если колонка is_archived ещё не добавлена в БД)
+    const existing = getMedcardForPatient(patientName) || { patient_name: patientName };
+    state.medicalCards[key] = { ...existing, patient_name: patientName, is_archived: nextArchived };
+    saveLocalMedcards(state.medicalCards);
+    if (nextArchived) {
+      state.localArchivedPatients[key] = true;
+    } else {
+      delete state.localArchivedPatients[key];
+    }
+    saveLocalArchivedPatients();
+
+    // 2. Обновление в Supabase: medical_cards.is_archived + отключение/включение care_plans
+    if (state.supabaseClient && state.user) {
+      try {
+        const { error } = await state.supabaseClient.from("medical_cards").upsert(
+          {
+            patient_name: patientName,
+            full_name: existing.full_name || patientName,
+            is_archived: nextArchived,
+            updated_at: new Date().toISOString(),
+          },
+          { onConflict: "patient_name" }
+        );
+        if (error) console.warn("medical_cards is_archived fallback to local:", error.message);
+      } catch (_) {}
+
+      try {
+        await state.supabaseClient
+          .from("care_plans")
+          .update({ is_active: !nextArchived })
+          .ilike("patient_name", patientName);
+      } catch (_) {}
+    }
+
+    state.carePlans = state.carePlans.map((p) =>
+      normalizePatientKey(p.patient_name) === key ? { ...p, is_active: !nextArchived } : p
+    );
+
+    if (nextArchived && !state.showArchivedPatients) {
+      state.selectedPatient = "all";
+    } else if (!nextArchived && state.showArchivedPatients) {
+      state.showArchivedPatients = false;
+      state.selectedPatient = patientName;
+    }
+
+    renderAll();
+    showToast(nextArchived ? t("toastPatientArchived") : t("toastPatientRestored"));
+  }
+
+  async function handleDeletePatient() {
+    if (!isStaff()) return;
+    const patientName = getActivePatientNameForCard();
+    if (!patientName) return;
+    const confirmMsg = t("deletePatientConfirm").replace("{name}", patientName);
+    if (!window.confirm(confirmMsg)) return;
+
+    const key = normalizePatientKey(patientName);
+
+    if (state.supabaseClient && state.user) {
+      const deletions = [
+        state.supabaseClient.from("checkins").delete().ilike("senior_name", patientName),
+        state.supabaseClient.from("care_plans").delete().ilike("patient_name", patientName),
+        state.supabaseClient.from("alert_contacts").delete().ilike("patient_name", patientName),
+        state.supabaseClient.from("medical_cards").delete().ilike("patient_name", patientName),
+      ];
+      await Promise.allSettled(deletions);
+    }
+
+    state.checkins = state.checkins.filter((c) => normalizePatientKey(c.senior_name) !== key);
+    state.carePlans = state.carePlans.filter((p) => normalizePatientKey(p.patient_name) !== key);
+    state.contacts = state.contacts.filter((c) => normalizePatientKey(c.patient_name) !== key);
+    state.profilePatients = (state.profilePatients || []).filter(
+      (n) => normalizePatientKey(n) !== key
+    );
+    delete state.medicalCards[key];
+    saveLocalMedcards(state.medicalCards);
+    delete state.localArchivedPatients[key];
+    saveLocalArchivedPatients();
+
+    state.selectedPatient = "all";
+    renderAll();
+    showToast(t("toastPatientDeleted"));
   }
 
   function openMedcardEdit() {
@@ -2747,22 +2912,19 @@
     radio.addEventListener("change", syncPlanScheduleModeUi);
   });
 
-  // Медкарта (селектор пациента, редактирование и фото для медперсонала)
-  if (els.medcardPatientSelect) {
-    els.medcardPatientSelect.addEventListener("change", () => {
-      const next = els.medcardPatientSelect.value || "all";
-      state.selectedPatient = next;
-      syncFormsToSelectedPatient();
-      renderStaffPatientsBar();
-      renderSummary();
-      renderCarePlans();
-      renderContacts();
-      renderFeed();
-      renderMedcard();
-      renderHistory();
+  // Переключатель «Архив» в верхней панели пациентов медперсонала
+  if (els.staffArchiveToggleBtn) {
+    els.staffArchiveToggleBtn.addEventListener("click", () => {
+      state.showArchivedPatients = !state.showArchivedPatients;
+      state.selectedPatient = "all";
+      renderAll();
     });
   }
+
+  // Медкарта (редактирование, фото, архивация и удаление пациента для медперсонала)
   if (els.medcardEditBtn) els.medcardEditBtn.addEventListener("click", openMedcardEdit);
+  if (els.medcardArchiveBtn) els.medcardArchiveBtn.addEventListener("click", handleToggleArchivePatient);
+  if (els.medcardDeleteBtn) els.medcardDeleteBtn.addEventListener("click", handleDeletePatient);
   if (els.medcardCancelBtn) els.medcardCancelBtn.addEventListener("click", closeMedcardEdit);
   if (els.medcardEditForm) els.medcardEditForm.addEventListener("submit", handleMedcardSubmit);
   if (els.medcardPhotoInput) els.medcardPhotoInput.addEventListener("change", handleMedcardPhotoChange);

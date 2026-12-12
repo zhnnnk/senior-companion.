@@ -14,7 +14,7 @@
     href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700&display=swap"
     rel="stylesheet"
   />
-  <link rel="stylesheet" href="styles.css?v=15" />
+  <link rel="stylesheet" href="styles.css?v=16" />
   <script src="supabase.min.js"></script>
 </head>
 <body>
@@ -176,6 +176,9 @@
           placeholder="Аты бойынша іздеу..."
           autocomplete="off"
         />
+        <button id="staff-archive-toggle-btn" class="btn-archive-toggle" type="button" aria-pressed="false">
+          📦 <span data-i18n="archiveToggleLabel">Архив</span> (<span id="staff-archive-count">0</span>)
+        </button>
       </div>
       <div id="staff-patients-list" class="patients-chips"></div>
     </section>
@@ -371,11 +374,6 @@
       <!-- ==================== ВКЛАДКА 2: МЕДКАРТА ==================== -->
       <div id="tab-medcard" class="tab-pane hidden">
         <section class="medcard-card">
-          <div id="medcard-staff-selector-bar" class="medcard-selector-bar hidden">
-            <label class="medcard-selector-label" for="medcard-patient-select" data-i18n="medcardSelectPatientLabel">Науқасты таңдау:</label>
-            <select id="medcard-patient-select" class="medcard-patient-select"></select>
-          </div>
-
           <div class="medcard-header">
             <div class="medcard-profile-row">
               <div class="medcard-avatar-wrap">
@@ -394,6 +392,8 @@
 
             <div id="medcard-staff-actions" class="medcard-staff-actions hidden">
               <button id="medcard-edit-btn" class="btn btn-secondary" type="button" data-i18n="medcardEditBtn">Өңдеу</button>
+              <button id="medcard-archive-btn" class="btn btn-ghost" type="button" data-i18n="archivePatientBtn">Архивке жіберу</button>
+              <button id="medcard-delete-btn" class="btn btn-danger-outline" type="button" data-i18n="deletePatientBtn">Пациентті жою</button>
             </div>
           </div>
 
@@ -654,6 +654,6 @@
   </div>
 
   <script src="config.js?v=13"></script>
-  <script src="app.js?v=15"></script>
+  <script src="app.js?v=16"></script>
 </body>
 </html>

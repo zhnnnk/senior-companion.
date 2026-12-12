@@ -80,3 +80,20 @@ create policy "Authenticated resolve checkins"
         public.current_user_role() = 'staff'
         or lower(trim(senior_name)) = lower(trim(public.current_user_patient_name()))
     );
+
+-- 6. Архивация пациентов (is_archived) и удаление истории чекинов медперсоналом
+alter table public.medical_cards
+    add column if not exists is_archived boolean not null default false;
+
+grant select on table public.medical_cards to anon;
+grant delete on table public.checkins to authenticated;
+
+drop policy if exists "Bot read medical_cards archive status" on public.medical_cards;
+create policy "Bot read medical_cards archive status"
+    on public.medical_cards for select to anon
+    using (true);
+
+drop policy if exists "Staff delete checkins" on public.checkins;
+create policy "Staff delete checkins"
+    on public.checkins for delete to authenticated
+    using (public.current_user_role() = 'staff');
