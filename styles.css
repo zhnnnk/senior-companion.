@@ -1995,3 +1995,91 @@ body.drawer-open {
   font-size: 12px;
   font-weight: 700;
 }
+
+
+/* === SOS-103 модальное окно (высокий z-index, адаптив desktop 480px / mobile 92%) === */
+.sos-modal-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+  background: rgba(15, 23, 42, 0.58);
+  backdrop-filter: blur(4px);
+}
+
+.sos-modal-overlay.hidden {
+  display: none !important;
+}
+
+.sos-modal-overlay.is-open {
+  display: flex !important;
+}
+
+.sos-modal-overlay .sos-modal-card {
+  width: 92%;
+  max-width: 480px;
+  max-height: 90vh;
+  overflow-y: auto;
+}
+
+/* Селектор пациента внутри вкладки Медкарта (для медперсонала) */
+.medcard-selector-bar {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-bottom: 16px;
+  padding: 10px 14px;
+  border-radius: 12px;
+  background: #f8fafc;
+  border: 1px solid #e2e8f0;
+}
+
+.medcard-selector-label {
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: #334155;
+}
+
+.medcard-patient-select {
+  flex: 1 1 200px;
+  max-width: 320px;
+  padding: 7px 12px;
+  border-radius: 10px;
+  border: 1px solid #cbd5e1;
+  background: #ffffff;
+  color: #0f172a;
+  font-size: 0.9rem;
+  font-weight: 600;
+}
+
+/* Приоритетная подсветка чипа пациента с активной тревогой */
+.patient-chip.has-alert-red {
+  border-color: rgba(217, 45, 56, 0.55);
+  background: #fff1f2;
+  color: #9f1239;
+}
+
+.patient-chip.has-alert-yellow {
+  border-color: rgba(217, 119, 6, 0.5);
+  background: #fffbeb;
+  color: #92400e;
+}
+
+.patient-chip.active.has-alert-red,
+.patient-chip.active.has-alert-yellow {
+  background: var(--accent, #1e7a56);
+  border-color: var(--accent, #1e7a56);
+  color: #ffffff;
+}
+
+/* Бейдж «Сіз / Вы» в списке родственников */
+.you-chip {
+  background: #dcfce7;
+  color: #166534;
+  border: 1px solid #86efac;
+  font-weight: 700;
+}

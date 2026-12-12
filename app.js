@@ -102,14 +102,16 @@
       tgMissing: "✕ Telegram ID жоқ",
       contactsTitle: "Туысқандарды / алушыларды байланыстыру",
       contactsSubtitle:
-        "Туыстары мен медперсонал 🟡 Назар және 🔴 Дабыл кезінде Telegram хабарлама алады.",
-      relativeContactsTitle: "Туысқандарды / алушыларды байланыстыру",
+        "Бот қамқорлықтағы жанның жағдайы туралы хабарлама жіберуі үшін туыстардың немесе күтушінің Telegram Chat ID-ін қосыңыз.",
+      relativeContactsTitle: "Туыстар және хабарлама алушылар",
       relativeContactsSubtitle:
-        "Жақыныңызға көңіл бөлу қажет болғанда, бот сіздің Telegram-ыңызға жылы ескертпе жібереді.",
-      settingsDrawerBtn: "Қатынау",
-      accessBtnRelative: "Қатынау",
-      accessBtnStaff: "Пациенттер және қатынау",
-      drawerTitle: "Қатынау",
+        "Бот қамқорлықтағы жанның жағдайы туралы хабарлама жіберуі үшін туыстардың немесе күтушінің Telegram Chat ID-ін қосыңыз.",
+      settingsDrawerBtn: "Туыстар",
+      accessBtnRelative: "Туыстар",
+      accessBtnStaff: "Пациенттер және туыстар",
+      drawerTitle: "Туыстар",
+      youBadge: "Сіз",
+      medcardSelectPatientLabel: "Науқасты таңдау:",
       tabHome: "Басты бет",
       tabMedcard: "Медкарта",
       tabHistory: "Тарих",
@@ -141,9 +143,9 @@
       medcardSaveBtn: "Медкартаны сақтау",
       medcardSavedToast: "Медкарта сәтті сақталды",
       medcardNotSpecified: "Көрсетілмеген",
-      drawerContactsTitle: "Туысқандарды / алушыларды байланыстыру",
+      drawerContactsTitle: "Туыстар және хабарлама алушылар",
       drawerContactsSubtitle:
-        "Туыстары мен медперсонал 🟡 Назар және 🔴 Дабыл кезінде хабарлама алады.",
+        "Бот қамқорлықтағы жанның жағдайы туралы хабарлама жіберуі үшін туыстардың немесе күтушінің Telegram Chat ID-ін қосыңыз.",
       drawerBotTitle: "Хабарламалар және Telegram-бот",
       drawerBotSubtitle:
         "Жаңа хабарламалар тілін таңдап, Telegram Chat ID алу үшін ботты іске қосыңыз.",
@@ -318,14 +320,16 @@
       tgMissing: "✕ Нет Telegram ID",
       contactsTitle: "Привязка родственников / получателей",
       contactsSubtitle:
-        "Родственники и медперсонал получают оповещения в Telegram при статусах 🟡 Внимание и 🔴 Тревога.",
-      relativeContactsTitle: "Привязка родственников / получателей",
+        "Добавьте Telegram Chat ID родственников или сиделки, чтобы бот присылал им уведомления о состоянии подопечного.",
+      relativeContactsTitle: "Родственники и получатели уведомлений",
       relativeContactsSubtitle:
-        "Укажите свой Telegram Chat ID или Email, чтобы получать тёплые уведомления, когда близкому нужно внимание.",
-      settingsDrawerBtn: "Доступ",
-      accessBtnRelative: "Доступ",
-      accessBtnStaff: "Пациенты и доступ",
-      drawerTitle: "Доступ",
+        "Добавьте Telegram Chat ID родственников или сиделки, чтобы бот присылал им уведомления о состоянии подопечного.",
+      settingsDrawerBtn: "Родственники",
+      accessBtnRelative: "Родственники",
+      accessBtnStaff: "Пациенты и родственники",
+      drawerTitle: "Родственники",
+      youBadge: "Вы",
+      medcardSelectPatientLabel: "Выбрать пациента:",
       tabHome: "Главная",
       tabMedcard: "Медкарта",
       tabHistory: "История",
@@ -357,9 +361,9 @@
       medcardSaveBtn: "Сохранить медкарту",
       medcardSavedToast: "Медкарта успешно сохранена",
       medcardNotSpecified: "Не указано",
-      drawerContactsTitle: "Привязка родственников / получателей",
+      drawerContactsTitle: "Родственники и получатели уведомлений",
       drawerContactsSubtitle:
-        "Родственники и медперсонал получают оповещения при статусах 🟡 Внимание и 🔴 Тревога.",
+        "Добавьте Telegram Chat ID родственников или сиделки, чтобы бот присылал им уведомления о состоянии подопечного.",
       drawerBotTitle: "Уведомления и Telegram-бот",
       drawerBotSubtitle:
         "Выберите язык уведомлений и откройте Telegram-бот, чтобы получить свой Chat ID через команду /start.",
@@ -591,6 +595,8 @@
     planDateField: document.getElementById("plan-date-field"),
     planDateInput: document.getElementById("plan-date-input"),
 
+    medcardStaffSelectorBar: document.getElementById("medcard-staff-selector-bar"),
+    medcardPatientSelect: document.getElementById("medcard-patient-select"),
     medcardPhotoImg: document.getElementById("medcard-photo-img"),
     medcardPhotoInitials: document.getElementById("medcard-photo-initials"),
     medcardFullname: document.getElementById("medcard-fullname"),
@@ -1017,6 +1023,23 @@
     });
   }
 
+  function getPatientActiveAlertLevel(patientName) {
+    const key = normalizePatientKey(patientName);
+    if (!key) return "green";
+    const items = state.checkins.filter((c) => normalizePatientKey(c.senior_name) === key);
+    if (items.length === 0) return "green";
+    if (typeof computeActiveRiskForPatientItems === "function") {
+      return computeActiveRiskForPatientItems(items) || "green";
+    }
+    return items[0].risk_level || "green";
+  }
+
+  function alertPriorityScore(level) {
+    if (level === "red") return 2;
+    if (level === "yellow") return 1;
+    return 0;
+  }
+
   function collectUniquePatients() {
     const byKey = new Map();
     const addName = (raw) => {
@@ -1029,7 +1052,15 @@
     state.carePlans.forEach((p) => addName(p.patient_name));
     state.checkins.forEach((c) => addName(c.senior_name));
     Object.values(state.medicalCards || {}).forEach((card) => addName(card?.patient_name));
-    return Array.from(byKey.values()).sort((a, b) => a.localeCompare(b, state.lang === "ru" ? "ru" : "kk"));
+
+    const locale = state.lang === "ru" ? "ru" : "kk";
+    return Array.from(byKey.values()).sort((a, b) => {
+      const scoreDiff =
+        alertPriorityScore(getPatientActiveAlertLevel(b)) -
+        alertPriorityScore(getPatientActiveAlertLevel(a));
+      if (scoreDiff !== 0) return scoreDiff;
+      return a.localeCompare(b, locale);
+    });
   }
 
   function syncFormsToSelectedPatient() {
@@ -1076,7 +1107,15 @@
         const isActive =
           state.selectedPatient !== "all" &&
           normalizePatientKey(state.selectedPatient) === normalizePatientKey(name);
-        return `<button class="patient-chip ${isActive ? "active" : ""}" data-patient="${escapeHtml(name)}" type="button">${escapeHtml(name)}</button>`;
+        const alertLevel = getPatientActiveAlertLevel(name);
+        const alertClass =
+          alertLevel === "red"
+            ? " has-alert-red"
+            : alertLevel === "yellow"
+              ? " has-alert-yellow"
+              : "";
+        const prefix = alertLevel === "red" ? "🔴 " : alertLevel === "yellow" ? "🟡 " : "";
+        return `<button class="patient-chip${isActive ? " active" : ""}${alertClass}" data-patient="${escapeHtml(name)}" type="button">${prefix}${escapeHtml(name)}</button>`;
       }),
     ].join("");
   }
@@ -1381,11 +1420,44 @@
   }
 
   function renderContacts() {
-    const scopedContacts = getScopedContacts();
-    const activeCount = scopedContacts.filter((c) => c.is_active !== false).length;
+    const scopedContacts = getScopedContacts().slice();
+    const currentEmail = String(state.user?.email || "").trim().toLowerCase();
+
+    // Для роли «Туысқан / Родственник» всегда показываем первым самого авторизованного пользователя
+    let displayItems = scopedContacts;
+    if (!isStaff() && state.user) {
+      const existingIdx = currentEmail
+        ? scopedContacts.findIndex(
+            (c) => String(c.email || "").trim().toLowerCase() === currentEmail
+          )
+        : -1;
+      if (existingIdx >= 0) {
+        const selfEntry = { ...scopedContacts[existingIdx], _isCurrentUser: true };
+        displayItems = [
+          selfEntry,
+          ...scopedContacts.filter((_, idx) => idx !== existingIdx),
+        ];
+      } else {
+        const selfVirtual = {
+          id: "__self__",
+          role: "relative",
+          preferred_language: state.lang,
+          name: state.profile?.full_name || state.user.email?.split("@")[0] || t("roleRelativeChip"),
+          patient_name: state.profile?.patient_name || getActivePatientNameForCard() || "",
+          telegram_chat_id: null,
+          email: state.user.email || "",
+          is_active: true,
+          _isCurrentUser: true,
+          _isVirtualSelf: true,
+        };
+        displayItems = [selfVirtual, ...scopedContacts];
+      }
+    }
+
+    const activeCount = displayItems.filter((c) => c.is_active !== false).length;
     els.contactsCount.textContent = String(activeCount);
 
-    if (scopedContacts.length === 0) {
+    if (displayItems.length === 0) {
       const emptyMsg =
         isStaff() && state.selectedPatient !== "all"
           ? t("contactsEmptyForPatient")
@@ -1394,13 +1466,16 @@
       return;
     }
 
-    els.contactsList.innerHTML = scopedContacts
+    els.contactsList.innerHTML = displayItems
       .map((c) => {
         const pausedClass = c.is_active === false ? " is-paused" : "";
         const isStaffContact = c.role === "staff";
         const roleLabel = isStaffContact ? t("roleStaffChip") : t("roleRelativeChip");
         const roleClass = isStaffContact ? "role-chip-staff" : "role-chip-relative";
         const toggleLabel = c.is_active === false ? t("toggleOn") : t("toggleOff");
+        const youChip = c._isCurrentUser
+          ? `<span class="time-chip you-chip">${t("youBadge")}</span>`
+          : "";
         const patientChip = c.patient_name
           ? `<span class="time-chip">👤 ${escapeHtml(c.patient_name)}</span>`
           : "";
@@ -1410,11 +1485,20 @@
         const emailChip = c.email
           ? `<span class="time-chip role-chip-staff">Email: ${escapeHtml(c.email)}</span>`
           : "";
+        const actionsHtml = c._isVirtualSelf
+          ? ""
+          : `
+              <div class="entity-actions">
+                <button class="btn-xs" data-contact-action="toggle" data-id="${escapeHtml(c.id)}" type="button">${toggleLabel}</button>
+                <button class="btn-xs btn-xs-danger" data-contact-action="delete" data-id="${escapeHtml(c.id)}" type="button">${t("deleteBtn")}</button>
+              </div>
+            `;
 
         return `
           <div class="entity-item${pausedClass}">
             <div class="entity-top">
               <div class="entity-title-row">
+                ${youChip}
                 <span class="time-chip ${roleClass}">${roleLabel}</span>
                 <span class="time-chip">${langTag(c.preferred_language)}</span>
                 ${patientChip}
@@ -1422,10 +1506,7 @@
                 ${tgChip}
                 ${emailChip}
               </div>
-              <div class="entity-actions">
-                <button class="btn-xs" data-contact-action="toggle" data-id="${escapeHtml(c.id)}" type="button">${toggleLabel}</button>
-                <button class="btn-xs btn-xs-danger" data-contact-action="delete" data-id="${escapeHtml(c.id)}" type="button">${t("deleteBtn")}</button>
-              </div>
+              ${actionsHtml}
             </div>
           </div>
         `;
@@ -1674,7 +1755,25 @@
 
   function renderMedcard() {
     if (!els.medcardFullname) return;
+    const staff = isStaff();
+    const patientList = staff ? collectUniquePatients() : [];
     const patientName = getActivePatientNameForCard();
+
+    if (els.medcardStaffSelectorBar && els.medcardPatientSelect) {
+      els.medcardStaffSelectorBar.classList.toggle("hidden", !staff || patientList.length === 0);
+      if (staff && patientList.length > 0) {
+        els.medcardPatientSelect.innerHTML = patientList
+          .map((name) => {
+            const alertLevel = getPatientActiveAlertLevel(name);
+            const prefix = alertLevel === "red" ? "🔴 " : alertLevel === "yellow" ? "🟡 " : "";
+            const selected =
+              normalizePatientKey(name) === normalizePatientKey(patientName) ? " selected" : "";
+            return `<option value="${escapeHtml(name)}"${selected}>${prefix}${escapeHtml(name)}</option>`;
+          })
+          .join("");
+      }
+    }
+
     const card = getMedcardForPatient(patientName) || {};
     const displayName = card.full_name || patientName || t("defaultSenior");
     const fallback = t("medcardNotSpecified");
@@ -1689,7 +1788,7 @@
     els.medcardAddress.textContent = card.address || fallback;
 
     if (els.medcardStaffActions) {
-      els.medcardStaffActions.classList.toggle("hidden", !isStaff());
+      els.medcardStaffActions.classList.toggle("hidden", !staff);
     }
   }
 
@@ -1904,7 +2003,8 @@
   }
 
   function openSosModal() {
-    if (!els.sosModalOverlay) return;
+    const overlay = els.sosModalOverlay || document.getElementById("sos-modal-overlay");
+    if (!overlay) return;
     const snap = getSosSnapshot();
     setPhotoAvatar(els.sosPhotoImg, els.sosPhotoInitials, snap.photoUrl, snap.fullName);
     els.sosFullname.textContent = snap.fullName;
@@ -1917,15 +2017,18 @@
       ? `[${snap.latestTime}] ${snap.aiConclusion}`
       : snap.aiConclusion;
 
-    els.sosModalOverlay.classList.add("is-open");
-    els.sosModalOverlay.setAttribute("aria-hidden", "false");
+    overlay.classList.remove("hidden");
+    overlay.classList.add("is-open");
+    overlay.setAttribute("aria-hidden", "false");
     document.body.classList.add("drawer-open");
   }
 
   function closeSosModal() {
-    if (!els.sosModalOverlay) return;
-    els.sosModalOverlay.classList.remove("is-open");
-    els.sosModalOverlay.setAttribute("aria-hidden", "true");
+    const overlay = els.sosModalOverlay || document.getElementById("sos-modal-overlay");
+    if (!overlay) return;
+    overlay.classList.remove("is-open");
+    overlay.classList.add("hidden");
+    overlay.setAttribute("aria-hidden", "true");
     document.body.classList.remove("drawer-open");
   }
 
@@ -2644,21 +2747,59 @@
     radio.addEventListener("change", syncPlanScheduleModeUi);
   });
 
-  // Медкарта (редактирование и фото для медперсонала)
+  // Медкарта (селектор пациента, редактирование и фото для медперсонала)
+  if (els.medcardPatientSelect) {
+    els.medcardPatientSelect.addEventListener("change", () => {
+      const next = els.medcardPatientSelect.value || "all";
+      state.selectedPatient = next;
+      syncFormsToSelectedPatient();
+      renderStaffPatientsBar();
+      renderSummary();
+      renderCarePlans();
+      renderContacts();
+      renderFeed();
+      renderMedcard();
+      renderHistory();
+    });
+  }
   if (els.medcardEditBtn) els.medcardEditBtn.addEventListener("click", openMedcardEdit);
   if (els.medcardCancelBtn) els.medcardCancelBtn.addEventListener("click", closeMedcardEdit);
   if (els.medcardEditForm) els.medcardEditForm.addEventListener("submit", handleMedcardSubmit);
   if (els.medcardPhotoInput) els.medcardPhotoInput.addEventListener("change", handleMedcardPhotoChange);
 
-  // Экстренная кнопка SOS — 103
-  if (els.sosBtn) els.sosBtn.addEventListener("click", openSosModal);
-  if (els.sosModalClose) els.sosModalClose.addEventListener("click", closeSosModal);
+  // Экстренная кнопка SOS — 103 (прямой обработчик + делегирование на document.body для десктопа и мобильных)
+  if (els.sosBtn) {
+    els.sosBtn.addEventListener("click", (event) => {
+      event.preventDefault();
+      event.stopPropagation();
+      openSosModal();
+    });
+  }
+  if (els.sosModalClose) {
+    els.sosModalClose.addEventListener("click", (event) => {
+      event.preventDefault();
+      event.stopPropagation();
+      closeSosModal();
+    });
+  }
   if (els.sosModalOverlay) {
     els.sosModalOverlay.addEventListener("click", (event) => {
       if (event.target === els.sosModalOverlay) closeSosModal();
     });
   }
   if (els.sosCopyBtn) els.sosCopyBtn.addEventListener("click", copySosSummary);
+
+  document.body.addEventListener("click", (event) => {
+    if (event.target.closest("#sos-btn")) {
+      event.preventDefault();
+      openSosModal();
+      return;
+    }
+    if (event.target.closest("#sos-modal-close")) {
+      event.preventDefault();
+      closeSosModal();
+    }
+  });
 
   els.addPlanSlotBtn.addEventListener("click", addPlanSlot);
   els.planSlotsContainer.addEventListener("click", (event) => {
