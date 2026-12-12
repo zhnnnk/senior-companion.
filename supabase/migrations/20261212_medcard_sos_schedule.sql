@@ -97,3 +97,9 @@ drop policy if exists "Staff delete checkins" on public.checkins;
 create policy "Staff delete checkins"
     on public.checkins for delete to authenticated
     using (public.current_user_role() = 'staff');
+
+-- 7. Контактные поля в Медкарте (телефон пациента, Telegram username, контакт родственника / сиделки)
+alter table public.medical_cards
+    add column if not exists phone text null,
+    add column if not exists telegram_username text null,
+    add column if not exists emergency_contact text null;

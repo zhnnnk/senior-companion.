@@ -14,7 +14,7 @@
     href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700&display=swap"
     rel="stylesheet"
   />
-  <link rel="stylesheet" href="styles.css?v=17" />
+  <link rel="stylesheet" href="styles.css?v=18" />
   <script src="supabase.min.js"></script>
 </head>
 <body>
@@ -72,11 +72,29 @@
             <span data-i18n="signupPatientLabel">Қамқорлықтағы жанның аты</span>
             <input id="signup-patient" type="text" placeholder="Пациент аты / Имя пациента" required />
           </label>
-          <label id="signup-clinic-code-field" class="field hidden">
-            <span data-i18n="clinicCodeLabel">Клиниканың кіру коды («Шипагер Плюс» МО)</span>
-            <input id="signup-clinic-code" type="text" placeholder="SHIPAGER2026" autocomplete="off" />
+          <label id="signup-clinic-name-field" class="field hidden">
+            <span data-i18n="clinicNameLabel">Медициналық ұйым</span>
+            <input
+              id="signup-clinic-name"
+              type="text"
+              list="clinics-datalist"
+              placeholder="Тізімнен таңдаңыз немесе қолмен жазыңыз"
+              autocomplete="organization"
+            />
+            <datalist id="clinics-datalist">
+              <option value="МЦ «Шипагер Плюс»"></option>
+              <option value="МЦ «Қамқор Жүрек»"></option>
+              <option value="Клиника «Нұрлы Өмір»"></option>
+              <option value="Патронажный центр «Ақ Ниет»"></option>
+              <option value="МЦ «Жан Шуақ»"></option>
+            </datalist>
           </label>
         </div>
+
+        <label id="signup-clinic-code-field" class="field hidden">
+          <span data-i18n="clinicCodeLabel">Мекеменің инвайт-коды</span>
+          <input id="signup-clinic-code" type="text" placeholder="Инвайт-кодты енгізіңіз" autocomplete="off" />
+        </label>
 
         <div class="form-row-2">
           <label class="field">
@@ -284,14 +302,28 @@
                   <span data-i18n="staffNameLabel">Дәрігер / мейірбике</span>
                   <input id="plan-staff-input" type="text" placeholder="Др. Әлиева А.С." required />
                 </label>
-                <label class="field">
-                  <span data-i18n="patientNameLabel">Қамқорлықтағы жан</span>
-                  <input id="plan-patient-input" type="text" placeholder="Айгүл апа" required />
-                </label>
+                <div class="field">
+                  <label class="field" for="plan-patient-input">
+                    <span data-i18n="patientNameLabel">Қамқорлықтағы жан</span>
+                    <input
+                      id="plan-patient-input"
+                      type="text"
+                      list="schedule-patients-list"
+                      placeholder="Айгүл апа"
+                      autocomplete="off"
+                      required
+                    />
+                    <datalist id="schedule-patients-list"></datalist>
+                  </label>
+                  <div id="plan-chatid-badge-row" class="tg-id-badge-row hidden">
+                    <span id="plan-chatid-badge-text" class="time-chip tg-chip-ok">TG ID: —</span>
+                    <button id="plan-chatid-edit-btn" class="btn-xs" type="button" data-i18n="changeTgIdBtn">ID өзгерту</button>
+                  </div>
+                </div>
               </div>
 
               <div class="form-row-2">
-                <label class="field">
+                <label id="plan-chatid-input-wrap" class="field">
                   <span data-i18n="patientChatIdLabel">Қамқорлықтағы жанның Telegram ID-і</span>
                   <input id="plan-patient-chatid-input" type="text" placeholder="Мысалы: 512345678" required />
                 </label>
@@ -322,17 +354,6 @@
                 <label id="plan-date-field" class="field hidden">
                   <span data-i18n="scheduleDateLabel">Күні (ЖЖЖЖ-АА-КК)</span>
                   <input id="plan-date-input" type="date" />
-                </label>
-              </div>
-
-              <div class="form-row-2">
-                <label class="field">
-                  <span data-i18n="patientPhoneLabel">Қамқорлықтағы жанның телефоны</span>
-                  <input id="plan-patient-phone-input" type="tel" placeholder="+7 700 000 00 00" autocomplete="off" />
-                </label>
-                <label class="field">
-                  <span data-i18n="patientTelegramLabel">Telegram username / сілтеме</span>
-                  <input id="plan-patient-telegram-input" type="text" placeholder="@username немесе https://t.me/username" autocomplete="off" />
                 </label>
               </div>
 
@@ -420,6 +441,17 @@
               <div class="medcard-box-label" data-i18n="medcardAddressLabel">Мекенжайы</div>
               <p id="medcard-address" class="medcard-box-value">—</p>
             </article>
+            <article class="medcard-info-box">
+              <div class="medcard-box-label" data-i18n="medcardPersonalContactsLabel">Жеке деректер және байланыс</div>
+              <div class="medcard-contacts-lines">
+                <p class="medcard-box-value"><strong data-i18n="patientPhoneLabel">Пациент телефоны</strong>: <span id="medcard-phone">—</span></p>
+                <p class="medcard-box-value"><strong data-i18n="patientTelegramLabel">Telegram username / сілтеме</strong>: <span id="medcard-telegram">—</span></p>
+              </div>
+            </article>
+            <article class="medcard-info-box">
+              <div class="medcard-box-label" data-i18n="medcardEmergencyContactLabel">Байланыс тұлғасы және телефоны (туысы / күтуші)</div>
+              <p id="medcard-emergency-contact" class="medcard-box-value">—</p>
+            </article>
           </div>
 
           <!-- Форма редактирования медкарт (ТОЛЬКО для медперсонала) -->
@@ -445,6 +477,22 @@
                 <input id="medcard-blood-input" type="text" placeholder="A (II) Rh+" />
               </label>
             </div>
+
+            <div class="form-row-2">
+              <label class="field">
+                <span data-i18n="patientPhoneLabel">Қамқорлықтағы жанның телефоны</span>
+                <input id="medcard-phone-input" type="tel" placeholder="+7 700 000 00 00" autocomplete="off" />
+              </label>
+              <label class="field">
+                <span data-i18n="patientTelegramLabel">Telegram username / сілтеме</span>
+                <input id="medcard-telegram-input" type="text" placeholder="@username / https://t.me/username" autocomplete="off" />
+              </label>
+            </div>
+
+            <label class="field">
+              <span data-i18n="medcardEmergencyContactLabel">Байланыс тұлғасы және телефоны (туысы / күтуші)</span>
+              <input id="medcard-emergency-contact-input" type="text" placeholder="Қызы Динара: +7 701 000 00 00" autocomplete="off" />
+            </label>
 
             <div class="form-row-2">
               <label class="field">
@@ -632,6 +680,8 @@
               <span data-i18n="medcardBloodLabel">Қан тобы:</span> <strong id="sos-blood">—</strong>
             </p>
             <p class="sos-address"><span data-i18n="medcardAddressLabel">Мекенжайы</span>: <strong id="sos-address">—</strong></p>
+            <p id="sos-phone-row" class="sos-contact-line hidden"><span data-i18n="sosPatientPhoneLabel">Пациент телефоны</span>: <strong id="sos-phone">—</strong></p>
+            <p id="sos-emergency-row" class="sos-contact-line hidden"><span data-i18n="sosEmergencyContactLabel">Туысы / күтуші байланысы</span>: <strong id="sos-emergency-contact">—</strong></p>
           </div>
         </div>
 
@@ -658,7 +708,7 @@
     </div>
   </div>
 
-  <script src="config.js?v=17"></script>
-  <script src="app.js?v=17"></script>
+  <script src="config.js?v=18"></script>
+  <script src="app.js?v=18"></script>
 </body>
 </html>

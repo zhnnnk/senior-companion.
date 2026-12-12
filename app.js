@@ -115,8 +115,12 @@
       archivePatientBtn: "Архивке жіберу",
       restorePatientBtn: "Қалпына келтіру",
       deletePatientBtn: "Біржола жою",
-      clinicCodeLabel: "Клиниканың кіру коды («Шипагер Плюс» МО)",
-      clinicCodeInvalid: "Медперсоналдың кіру коды қате. Клиника әкімшісінен код сұраңыз.",
+      clinicNameLabel: "Медициналық ұйым",
+      clinicNamePlaceholder: "Тізімнен таңдаңыз немесе қолмен жазыңыз",
+      clinicNameRequired: "Медициналық ұйым атауын таңдаңыз немесе енгізіңіз.",
+      clinicCodeLabel: "Мекеменің инвайт-коды",
+      clinicCodePlaceholder: "Инвайт-кодты енгізіңіз",
+      clinicCodeInvalid: "Медициналық мекеменің инвайт-коды қате.",
       noArchivedPatients: "Архивте науқастар жоқ.",
       toastPatientArchived: "Науқас архивке жіберілді, бот хабарламалары өшірілді",
       toastPatientRestored: "Науқас белсенді бақылауға қайтарылды",
@@ -148,6 +152,11 @@
       medcardChronicLabel: "Созылмалы аурулар",
       medcardMedsLabel: "Қабылдайтын дәрілер тізімі",
       medcardAddressLabel: "Мекенжайы",
+      medcardPersonalContactsLabel: "Жеке деректер және байланыс",
+      medcardEmergencyContactLabel: "Байланыс тұлғасы және телефоны (туысы / күтуші)",
+      sosPatientPhoneLabel: "Пациент телефоны",
+      sosEmergencyContactLabel: "Туысы / күтуші байланысы",
+      changeTgIdBtn: "ID өзгерту",
       medcardPhotoLabel: "Пациент фотосы",
       medcardFullNameLabel: "Аты-жөні (ТАӘ)",
       medcardEditBtn: "Өңдеу",
@@ -344,8 +353,12 @@
       archivePatientBtn: "В архив",
       restorePatientBtn: "Восстановить",
       deletePatientBtn: "Удалить навсегда",
-      clinicCodeLabel: "Код доступа клиники (МЦ «Шипагер Плюс»)",
-      clinicCodeInvalid: "Неверный код доступа медперсонала. Запросите код у администратора клиники.",
+      clinicNameLabel: "Медицинская организация",
+      clinicNamePlaceholder: "Выберите из списка или введите вручную",
+      clinicNameRequired: "Выберите или введите название медицинской организации.",
+      clinicCodeLabel: "Инвайт-код медучреждения",
+      clinicCodePlaceholder: "Введите инвайт-код",
+      clinicCodeInvalid: "Неверный инвайт-код медучреждения.",
       noArchivedPatients: "В архиве пока нет пациентов.",
       toastPatientArchived: "Пациент переведён в архив, рассылки бота отключены",
       toastPatientRestored: "Пациент восстановлен в активный список",
@@ -377,6 +390,11 @@
       medcardChronicLabel: "Хронические заболевания",
       medcardMedsLabel: "Список принимаемых лекарств",
       medcardAddressLabel: "Адрес проживания",
+      medcardPersonalContactsLabel: "Личные данные и контакты",
+      medcardEmergencyContactLabel: "Контактное лицо и телефон (родственник / сиделка)",
+      sosPatientPhoneLabel: "Телефон пациента",
+      sosEmergencyContactLabel: "Контакт родственника / сиделки",
+      changeTgIdBtn: "Изменить ID",
       medcardPhotoLabel: "Фотография пациента",
       medcardFullNameLabel: "ФИО пациента",
       medcardEditBtn: "Редактировать",
@@ -609,6 +627,8 @@
     signupFullname: document.getElementById("signup-fullname"),
     signupPatientField: document.getElementById("signup-patient-field"),
     signupPatient: document.getElementById("signup-patient"),
+    signupClinicNameField: document.getElementById("signup-clinic-name-field"),
+    signupClinicName: document.getElementById("signup-clinic-name"),
     signupClinicCodeField: document.getElementById("signup-clinic-code-field"),
     signupClinicCode: document.getElementById("signup-clinic-code"),
     signupEmail: document.getElementById("signup-email"),
@@ -641,6 +661,11 @@
 
     planDateField: document.getElementById("plan-date-field"),
     planDateInput: document.getElementById("plan-date-input"),
+    schedulePatientsList: document.getElementById("schedule-patients-list"),
+    planChatidBadgeRow: document.getElementById("plan-chatid-badge-row"),
+    planChatidBadgeText: document.getElementById("plan-chatid-badge-text"),
+    planChatidEditBtn: document.getElementById("plan-chatid-edit-btn"),
+    planChatidInputWrap: document.getElementById("plan-chatid-input-wrap"),
 
     medcardPhotoImg: document.getElementById("medcard-photo-img"),
     medcardPhotoInitials: document.getElementById("medcard-photo-initials"),
@@ -656,11 +681,17 @@
     medcardChronic: document.getElementById("medcard-chronic"),
     medcardMeds: document.getElementById("medcard-meds"),
     medcardAddress: document.getElementById("medcard-address"),
+    medcardPhone: document.getElementById("medcard-phone"),
+    medcardTelegram: document.getElementById("medcard-telegram"),
+    medcardEmergencyContact: document.getElementById("medcard-emergency-contact"),
     medcardEditForm: document.getElementById("medcard-edit-form"),
     medcardPhotoInput: document.getElementById("medcard-photo-input"),
     medcardFullnameInput: document.getElementById("medcard-fullname-input"),
     medcardAgeInput: document.getElementById("medcard-age-input"),
     medcardBloodInput: document.getElementById("medcard-blood-input"),
+    medcardPhoneInput: document.getElementById("medcard-phone-input"),
+    medcardTelegramInput: document.getElementById("medcard-telegram-input"),
+    medcardEmergencyContactInput: document.getElementById("medcard-emergency-contact-input"),
     medcardAllergiesInput: document.getElementById("medcard-allergies-input"),
     medcardChronicInput: document.getElementById("medcard-chronic-input"),
     medcardMedsInput: document.getElementById("medcard-meds-input"),
@@ -679,6 +710,10 @@
     sosAge: document.getElementById("sos-age"),
     sosBlood: document.getElementById("sos-blood"),
     sosAddress: document.getElementById("sos-address"),
+    sosPhoneRow: document.getElementById("sos-phone-row"),
+    sosPhone: document.getElementById("sos-phone"),
+    sosEmergencyRow: document.getElementById("sos-emergency-row"),
+    sosEmergencyContact: document.getElementById("sos-emergency-contact"),
     sosAllergies: document.getElementById("sos-allergies"),
     sosMeds: document.getElementById("sos-meds"),
     sosLatestAi: document.getElementById("sos-latest-ai"),
@@ -740,8 +775,6 @@
     weekTrendChart: document.getElementById("week-trend-chart"),
     weekTrendTotal: document.getElementById("week-trend-total"),
     weekTrendTooltip: document.getElementById("week-trend-tooltip"),
-    planPatientPhoneInput: document.getElementById("plan-patient-phone-input"),
-    planPatientTelegramInput: document.getElementById("plan-patient-telegram-input"),
   };
 
   function getSupabaseClient() {
@@ -782,7 +815,54 @@
     els.authMessage.textContent = "";
   }
 
+  const DEFAULT_CLINIC_NAME = "МЦ «Шипагер Плюс»";
   const STAFF_CLINIC_CODE = "SHIPAGER2026";
+  const DEMO_CLINIC_CODE = "CLINIC2026";
+  const STORAGE_CLINICS_KEY = "sc_staff_clinics_v1";
+
+  function loadLocalClinicName(userId) {
+    if (!userId) return "";
+    try {
+      const map = JSON.parse(safeStorageGet(STORAGE_CLINICS_KEY) || "{}");
+      return (map && typeof map === "object" && String(map[userId] || "").trim()) || "";
+    } catch (_) {
+      return "";
+    }
+  }
+
+  function saveLocalClinicName(userId, clinicName) {
+    if (!userId || !clinicName) return;
+    try {
+      const map = JSON.parse(safeStorageGet(STORAGE_CLINICS_KEY) || "{}");
+      const next = map && typeof map === "object" ? map : {};
+      next[userId] = clinicName;
+      safeStorageSet(STORAGE_CLINICS_KEY, JSON.stringify(next));
+    } catch (_) {}
+  }
+
+  function isPilotShipagerClinic(clinicName) {
+    const clean = String(clinicName || "").trim().toLowerCase();
+    return clean === DEFAULT_CLINIC_NAME.toLowerCase() || clean.includes("шипагер плюс");
+  }
+
+  function isValidClinicInviteCode(clinicName, enteredCode) {
+    const code = String(enteredCode || "").trim().toUpperCase();
+    if (!code) return false;
+    if (isPilotShipagerClinic(clinicName)) {
+      return code === STAFF_CLINIC_CODE;
+    }
+    return code === DEMO_CLINIC_CODE || code === STAFF_CLINIC_CODE;
+  }
+
+  function resolveStaffClinicName() {
+    const fromProfile = String(state.profile?.clinic_name || "").trim();
+    if (fromProfile) return fromProfile;
+    const fromMeta = String(state.user?.user_metadata?.clinic_name || "").trim();
+    if (fromMeta) return fromMeta;
+    const fromLocal = loadLocalClinicName(state.user?.id);
+    if (fromLocal) return fromLocal;
+    return DEFAULT_CLINIC_NAME;
+  }
 
   function syncSignupRoleFields() {
     if (!els.signupForm || !els.signupPatientField || !els.signupPatient) return;
@@ -792,6 +872,13 @@
     els.signupPatient.required = !isStaffRole;
     if (isStaffRole) {
       els.signupPatient.value = "";
+    }
+    if (els.signupClinicNameField && els.signupClinicName) {
+      els.signupClinicNameField.classList.toggle("hidden", !isStaffRole);
+      els.signupClinicName.required = isStaffRole;
+      if (!isStaffRole) {
+        els.signupClinicName.value = "";
+      }
     }
     if (els.signupClinicCodeField && els.signupClinicCode) {
       els.signupClinicCodeField.classList.toggle("hidden", !isStaffRole);
@@ -914,13 +1001,25 @@
       els.contactRoleInput.value = "relative";
       els.contactsPanelTitle.textContent = t("relativeContactsTitle");
       els.contactsPanelSubtitle.textContent = t("relativeContactsSubtitle");
-      if (state.profile) {
-        if (!els.contactNameInput.value) els.contactNameInput.value = state.profile.full_name || "";
-        if (!els.contactPatientInput.value) els.contactPatientInput.value = state.profile.patient_name || "";
+      const lockedPatientName =
+        String(state.profile?.patient_name || "").trim() || getActivePatientNameForCard() || "";
+      if (els.contactPatientInput) {
+        els.contactPatientInput.value = lockedPatientName;
+        els.contactPatientInput.readOnly = true;
+        els.contactPatientInput.placeholder = "";
+        els.contactPatientInput.classList.add("is-readonly");
+      }
+      if (state.profile && !els.contactNameInput.value) {
+        els.contactNameInput.value = state.profile.full_name || "";
       }
     } else {
       els.contactsPanelTitle.textContent = t("contactsTitle");
       els.contactsPanelSubtitle.textContent = t("contactsSubtitle");
+      if (els.contactPatientInput) {
+        els.contactPatientInput.readOnly = false;
+        els.contactPatientInput.placeholder = "Айгүл апа (немесе *)";
+        els.contactPatientInput.classList.remove("is-readonly");
+      }
       if (state.profile) {
         if (!els.planStaffInput.value) els.planStaffInput.value = state.profile.full_name || "";
         if (
@@ -941,6 +1040,7 @@
       els.userRoleBadge.textContent = staff ? t("roleStaffChip") : t("roleRelativeChip");
       els.userRoleBadge.className = `time-chip ${staff ? "role-chip-staff" : "role-chip-relative"}`;
       if (els.userClinicBadge) {
+        els.userClinicBadge.textContent = resolveStaffClinicName();
         els.userClinicBadge.classList.toggle("hidden", !staff);
       }
     }
@@ -969,6 +1069,12 @@
     }
     if (els.historySearchInput) {
       els.historySearchInput.placeholder = t("historySearchPlaceholder");
+    }
+    if (els.signupClinicName) {
+      els.signupClinicName.placeholder = t("clinicNamePlaceholder");
+    }
+    if (els.signupClinicCode) {
+      els.signupClinicCode.placeholder = t("clinicCodePlaceholder");
     }
 
     els.planSubmitBtn.textContent = els.planEditId.value ? t("updatePlanBtn") : t("savePlanBtn");
@@ -1155,26 +1261,61 @@
     });
   }
 
+  function findKnownChatIdForPatient(patientName) {
+    const key = normalizePatientKey(patientName);
+    if (!key) return "";
+    const existingPlan = state.carePlans.find(
+      (p) => normalizePatientKey(p.patient_name) === key && String(p.patient_chat_id || "").trim()
+    );
+    return existingPlan ? String(existingPlan.patient_chat_id).trim() : "";
+  }
+
+  function updateSchedulePatientsDatalist() {
+    if (!els.schedulePatientsList) return;
+    const activeList = collectUniquePatients("active");
+    els.schedulePatientsList.innerHTML = activeList
+      .map((name) => `<option value="${escapeHtml(name)}"></option>`)
+      .join("");
+  }
+
+  function syncScheduleChatIdUi(forceShowInput = false) {
+    if (!els.planPatientChatIdInput) return;
+    const typedPatient = String(els.planPatientInput?.value || "").trim();
+    const knownId = findKnownChatIdForPatient(typedPatient);
+
+    if (!forceShowInput && knownId) {
+      els.planPatientChatIdInput.value = knownId;
+      if (els.planChatidBadgeText) {
+        els.planChatidBadgeText.textContent = `TG ID: ${knownId}`;
+      }
+      if (els.planChatidBadgeRow) els.planChatidBadgeRow.classList.remove("hidden");
+      if (els.planChatidInputWrap) els.planChatidInputWrap.classList.add("hidden");
+    } else {
+      if (els.planChatidBadgeRow) els.planChatidBadgeRow.classList.add("hidden");
+      if (els.planChatidInputWrap) els.planChatidInputWrap.classList.remove("hidden");
+      if (!forceShowInput && !knownId && !els.planEditId?.value) {
+        els.planPatientChatIdInput.value = "";
+      }
+    }
+  }
+
   function syncFormsToSelectedPatient() {
     if (!isStaff() || els.planEditId.value) return;
     if (state.selectedPatient !== "all") {
       els.planPatientInput.value = state.selectedPatient;
       els.contactPatientInput.value = state.selectedPatient;
-      const existingPlan = state.carePlans.find(
-        (p) => matchesSelectedPatient(p.patient_name) && String(p.patient_chat_id || "").trim()
-      );
-      els.planPatientChatIdInput.value = existingPlan
-        ? String(existingPlan.patient_chat_id).trim()
-        : "";
+      els.planPatientChatIdInput.value = findKnownChatIdForPatient(state.selectedPatient);
     } else {
       els.planPatientInput.value = "";
       els.planPatientChatIdInput.value = "";
       els.contactPatientInput.value = "";
     }
+    syncScheduleChatIdUi(false);
   }
 
   function renderStaffPatientsBar() {
     if (!isStaff()) return;
+    updateSchedulePatientsDatalist();
     const activeList = collectUniquePatients("active");
     const archivedList = collectUniquePatients("archived");
 
@@ -1885,6 +2026,11 @@
     els.medcardChronic.textContent = card.chronic_diseases || fallback;
     els.medcardMeds.textContent = card.medications || fallback;
     els.medcardAddress.textContent = card.address || fallback;
+    if (els.medcardPhone) els.medcardPhone.textContent = card.phone || fallback;
+    if (els.medcardTelegram) els.medcardTelegram.textContent = card.telegram_username || fallback;
+    if (els.medcardEmergencyContact) {
+      els.medcardEmergencyContact.textContent = card.emergency_contact || fallback;
+    }
 
     if (els.medcardStaffActions) {
       els.medcardStaffActions.classList.toggle("hidden", !staff);
@@ -2001,6 +2147,11 @@
     els.medcardFullnameInput.value = card.full_name || patientName || "";
     els.medcardAgeInput.value = card.age || "";
     els.medcardBloodInput.value = card.blood_type || "";
+    if (els.medcardPhoneInput) els.medcardPhoneInput.value = card.phone || "";
+    if (els.medcardTelegramInput) els.medcardTelegramInput.value = card.telegram_username || "";
+    if (els.medcardEmergencyContactInput) {
+      els.medcardEmergencyContactInput.value = card.emergency_contact || "";
+    }
     els.medcardAllergiesInput.value = card.allergies || "";
     els.medcardChronicInput.value = card.chronic_diseases || "";
     els.medcardMedsInput.value = card.medications || "";
@@ -2081,8 +2232,15 @@
     const payload = {
       patient_name: activeName,
       full_name: els.medcardFullnameInput.value.trim() || activeName,
-      age: els.medcardAgeInput.value ? Number(els.medcardAgeInput.value) : null,
+      age: els.medcardAgeInput.value ? String(els.medcardAgeInput.value).trim() : null,
       blood_type: els.medcardBloodInput.value.trim() || null,
+      phone: els.medcardPhoneInput ? els.medcardPhoneInput.value.trim() || null : existing.phone || null,
+      telegram_username: els.medcardTelegramInput
+        ? els.medcardTelegramInput.value.trim() || null
+        : existing.telegram_username || null,
+      emergency_contact: els.medcardEmergencyContactInput
+        ? els.medcardEmergencyContactInput.value.trim() || null
+        : existing.emergency_contact || null,
       allergies: els.medcardAllergiesInput.value.trim() || null,
       chronic_diseases: els.medcardChronicInput.value.trim() || null,
       medications: els.medcardMedsInput.value.trim() || null,
@@ -2096,9 +2254,20 @@
 
     if (state.supabaseClient && state.user) {
       try {
-        const { error } = await state.supabaseClient
+        let { error } = await state.supabaseClient
           .from("medical_cards")
           .upsert(payload, { onConflict: "patient_name" });
+        if (error && /phone|telegram_username|emergency_contact/i.test(error.message || "")) {
+          const {
+            phone: _p,
+            telegram_username: _tg,
+            emergency_contact: _ec,
+            ...basePayload
+          } = payload;
+          ({ error } = await state.supabaseClient
+            .from("medical_cards")
+            .upsert(basePayload, { onConflict: "patient_name" }));
+        }
         if (error) console.warn("medical_cards upsert fallback to local:", error.message);
       } catch (_) {}
     }
@@ -2195,6 +2364,8 @@
       age: card.age ? String(card.age) : "—",
       bloodType: card.blood_type || "—",
       address: card.address || fallback,
+      phone: String(card.phone || "").trim(),
+      emergencyContact: String(card.emergency_contact || "").trim(),
       allergies: card.allergies || fallback,
       medications: card.medications || fallback,
       aiConclusion,
@@ -2211,6 +2382,14 @@
     els.sosAge.textContent = snap.age;
     els.sosBlood.textContent = snap.bloodType;
     els.sosAddress.textContent = snap.address;
+    if (els.sosPhoneRow && els.sosPhone) {
+      els.sosPhone.textContent = snap.phone || "";
+      els.sosPhoneRow.classList.toggle("hidden", !snap.phone);
+    }
+    if (els.sosEmergencyRow && els.sosEmergencyContact) {
+      els.sosEmergencyContact.textContent = snap.emergencyContact || "";
+      els.sosEmergencyRow.classList.toggle("hidden", !snap.emergencyContact);
+    }
     els.sosAllergies.textContent = snap.allergies;
     els.sosMeds.textContent = snap.medications;
     els.sosLatestAi.textContent = snap.latestTime
@@ -2241,6 +2420,10 @@
             `Пациент: ${snap.fullName}`,
             `Возраст: ${snap.age} | Группа крови: ${snap.bloodType}`,
             `Адрес: ${snap.address}`,
+            ...(snap.phone ? [`Телефон пациента: ${snap.phone}`] : []),
+            ...(snap.emergencyContact
+              ? [`Контакт родственника / сиделки: ${snap.emergencyContact}`]
+              : []),
             `Аллергии на лекарства: ${snap.allergies}`,
             `Принимаемые лекарства: ${snap.medications}`,
             `Последнее заключение ИИ: ${snap.latestTime ? `[${snap.latestTime}] ` : ""}${snap.aiConclusion}`,
@@ -2250,6 +2433,10 @@
             `Пациент: ${snap.fullName}`,
             `Жасы: ${snap.age} | Қан тобы: ${snap.bloodType}`,
             `Мекенжайы: ${snap.address}`,
+            ...(snap.phone ? [`Пациент телефоны: ${snap.phone}`] : []),
+            ...(snap.emergencyContact
+              ? [`Туысы / күтуші байланысы: ${snap.emergencyContact}`]
+              : []),
             `Дәрілерге аллергия: ${snap.allergies}`,
             `Қабылдайтын дәрілер: ${snap.medications}`,
             `ЖИ-дің соңғы қорытындысы: ${snap.latestTime ? `[${snap.latestTime}] ` : ""}${snap.aiConclusion}`,
@@ -2651,12 +2838,18 @@
     const role = roleNode ? roleNode.value : "relative";
     const full_name = els.signupFullname.value.trim();
     const patient_name = role === "staff" ? "*" : els.signupPatient.value.trim();
+    const clinic_name = role === "staff" ? String(els.signupClinicName?.value || "").trim() : "";
     const email = els.signupEmail.value.trim();
     const password = els.signupPassword.value;
 
     if (role === "staff") {
-      const enteredCode = String(els.signupClinicCode?.value || "").trim().toUpperCase();
-      if (enteredCode !== STAFF_CLINIC_CODE) {
+      if (!clinic_name) {
+        showAuthMessage(t("clinicNameRequired"), true);
+        if (els.signupClinicName) els.signupClinicName.focus();
+        return;
+      }
+      const enteredCode = String(els.signupClinicCode?.value || "").trim();
+      if (!isValidClinicInviteCode(clinic_name, enteredCode)) {
         showAuthMessage(t("clinicCodeInvalid"), true);
         if (els.signupClinicCode) els.signupClinicCode.focus();
         return;
@@ -2664,20 +2857,35 @@
     }
 
     try {
+      const metadata = role === "staff"
+        ? { full_name, role, patient_name, clinic_name }
+        : { full_name, role, patient_name };
       const { data, error } = await client.auth.signUp({
         email,
         password,
         options: {
-          data: { full_name, role, patient_name },
+          data: metadata,
         },
       });
       if (error) throw error;
 
+      if (data.user && role === "staff" && clinic_name) {
+        saveLocalClinicName(data.user.id, clinic_name);
+      }
+
       if (data.session && data.user) {
-        await client.from("profiles").upsert(
-          { id: data.user.id, full_name, role, patient_name },
-          { onConflict: "id" }
-        );
+        const profilePayload =
+          role === "staff" && clinic_name
+            ? { id: data.user.id, full_name, role, patient_name, clinic_name }
+            : { id: data.user.id, full_name, role, patient_name };
+        const { error: upsertErr } = await client
+          .from("profiles")
+          .upsert(profilePayload, { onConflict: "id" });
+        if (upsertErr && /clinic_name/i.test(upsertErr.message || "")) {
+          await client
+            .from("profiles")
+            .upsert({ id: data.user.id, full_name, role, patient_name }, { onConflict: "id" });
+        }
         await enterAuthenticatedDashboard(data.user, role);
       } else {
         showAuthMessage(t("authCheckEmail"), false);
@@ -3034,6 +3242,16 @@
 
   els.carePlanForm.addEventListener("submit", handleCarePlanSubmit);
   els.planCancelEditBtn.addEventListener("click", resetCarePlanForm);
+  if (els.planPatientInput) {
+    els.planPatientInput.addEventListener("input", () => syncScheduleChatIdUi(false));
+    els.planPatientInput.addEventListener("change", () => syncScheduleChatIdUi(false));
+  }
+  if (els.planChatidEditBtn) {
+    els.planChatidEditBtn.addEventListener("click", () => {
+      syncScheduleChatIdUi(true);
+      if (els.planPatientChatIdInput) els.planPatientChatIdInput.focus();
+    });
+  }
   els.carePlansList.addEventListener("click", (event) => {
     const btn = event.target.closest("[data-plan-action]");
     if (btn) handleCarePlanAction(btn.dataset.planAction, btn.dataset.id);
@@ -3041,6 +3259,14 @@
 
   function openSettingsDrawer() {
     if (!els.settingsDrawerOverlay) return;
+    if (!isStaff() && els.contactPatientInput) {
+      const lockedPatient =
+        String(state.profile?.patient_name || "").trim() || getActivePatientNameForCard() || "";
+      els.contactPatientInput.value = lockedPatient;
+      els.contactPatientInput.readOnly = true;
+      els.contactPatientInput.placeholder = "";
+      els.contactPatientInput.classList.add("is-readonly");
+    }
     els.settingsDrawerOverlay.classList.add("is-open");
     els.settingsDrawerOverlay.setAttribute("aria-hidden", "false");
     document.body.classList.add("drawer-open");
