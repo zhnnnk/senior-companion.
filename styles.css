@@ -1510,3 +1510,488 @@ body.drawer-open {
     border-left: none;
   }
 }
+
+/* Кнопка с иконкой и яркая кнопка SOS — 103 */
+.btn-with-icon {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+}
+
+.btn-sos {
+  background: #d92d38;
+  color: #ffffff;
+  border-color: #b91c26;
+  font-weight: 700;
+  letter-spacing: 0.01em;
+  box-shadow: 0 4px 14px rgba(217, 45, 56, 0.28);
+}
+
+.btn-sos:hover {
+  background: #b91c26;
+  color: #ffffff;
+}
+
+/* Панель пациентов с переносом строк и поиском */
+.patients-bar {
+  flex-direction: column;
+  align-items: stretch;
+  gap: 10px;
+}
+
+.patients-bar-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.patients-search-input {
+  padding: 7px 12px;
+  border-radius: 10px;
+  border: 1px solid var(--border-strong);
+  background: #ffffff;
+  font-family: inherit;
+  font-size: 0.85rem;
+  color: var(--text-primary);
+  min-width: 220px;
+}
+
+.patients-search-input:focus {
+  outline: 2px solid rgba(44, 110, 88, 0.25);
+  border-color: var(--accent);
+}
+
+.patients-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  width: 100%;
+}
+
+/* Вкладки дашборда (Басты бет / Медкарта / Тарих) */
+.nav-tabs {
+  display: inline-flex;
+  padding: 4px;
+  background: var(--bg-subtle);
+  border-radius: 14px;
+  gap: 4px;
+  margin-bottom: 20px;
+  border: 1px solid var(--border-subtle);
+  flex-wrap: wrap;
+}
+
+.nav-tab {
+  appearance: none;
+  border: none;
+  background: transparent;
+  color: var(--text-secondary);
+  font-family: inherit;
+  font-size: 0.9rem;
+  font-weight: 700;
+  padding: 9px 18px;
+  border-radius: 10px;
+  cursor: pointer;
+  transition: background-color 0.16s ease, color 0.16s ease;
+}
+
+.nav-tab:hover {
+  color: var(--text-primary);
+}
+
+.nav-tab.active {
+  background: var(--bg-surface);
+  color: var(--accent);
+  box-shadow: 0 1px 4px rgba(27, 36, 32, 0.08);
+}
+
+/* Переключатель режима расписания (Күн сайын / Бір реттік) */
+.mode-switch {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 6px;
+  padding: 3px;
+  background: var(--bg-subtle);
+  border-radius: 10px;
+}
+
+.mode-option {
+  position: relative;
+  cursor: pointer;
+}
+
+.mode-option input {
+  position: absolute;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.mode-option span {
+  display: block;
+  text-align: center;
+  padding: 7px 10px;
+  border-radius: 8px;
+  font-size: 0.83rem;
+  font-weight: 600;
+  color: var(--text-secondary);
+  transition: background-color 0.15s ease, color 0.15s ease;
+}
+
+.mode-option input:checked + span {
+  background: var(--bg-surface);
+  color: var(--accent);
+  box-shadow: 0 1px 3px rgba(27, 36, 32, 0.08);
+}
+
+/* Вкладка Медкарта */
+.medcard-card {
+  background: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-lg);
+  padding: 26px 28px;
+  box-shadow: var(--shadow-card);
+  display: flex;
+  flex-direction: column;
+  gap: 22px;
+}
+
+.medcard-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 18px;
+  flex-wrap: wrap;
+}
+
+.medcard-profile-row {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  flex-wrap: wrap;
+}
+
+.medcard-avatar-wrap {
+  width: 92px;
+  height: 92px;
+  border-radius: 22px;
+  overflow: hidden;
+  background: var(--accent-soft);
+  border: 2px solid rgba(44, 110, 88, 0.16);
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+}
+
+.medcard-avatar-wrap.is-small {
+  width: 72px;
+  height: 72px;
+  border-radius: 18px;
+}
+
+.medcard-avatar {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.medcard-avatar-fallback {
+  font-size: 1.75rem;
+  font-weight: 700;
+  color: var(--accent);
+}
+
+.medcard-identity h2 {
+  margin: 0 0 8px;
+  font-size: 1.45rem;
+  letter-spacing: -0.02em;
+}
+
+.medcard-meta-chips {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.medcard-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+}
+
+.medcard-info-box {
+  padding: 16px 18px;
+  border-radius: var(--radius-md);
+  background: var(--bg-quote);
+  border: 1px solid var(--border-subtle);
+}
+
+.medcard-info-box.is-allergy {
+  background: #fff5f5;
+  border-color: rgba(217, 45, 56, 0.22);
+}
+
+.medcard-box-label {
+  font-size: 0.78rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--text-muted);
+  margin-bottom: 6px;
+}
+
+.medcard-info-box.is-allergy .medcard-box-label {
+  color: var(--red-text);
+}
+
+.medcard-box-value {
+  margin: 0;
+  font-size: 0.95rem;
+  color: var(--text-primary);
+  white-space: pre-line;
+}
+
+.medcard-edit-form {
+  padding-top: 16px;
+  border-top: 1px solid var(--border-subtle);
+}
+
+/* Заголовок дня в истории */
+.history-day-heading {
+  margin: 12px 0 4px;
+  font-size: 0.86rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--text-muted);
+}
+
+/* Модальное окно SOS — 103 */
+.sos-modal-card {
+  width: 100%;
+  max-width: 540px;
+  max-height: 92vh;
+  overflow-y: auto;
+  background: var(--bg-surface);
+  border-radius: var(--radius-lg);
+  box-shadow: 0 20px 60px rgba(27, 36, 32, 0.26);
+  border: 2px solid rgba(217, 45, 56, 0.35);
+}
+
+.sos-modal-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 20px 24px;
+  background: #d92d38;
+  color: #ffffff;
+}
+
+.sos-eyebrow {
+  display: block;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  opacity: 0.9;
+  margin-bottom: 3px;
+}
+
+.sos-modal-header h2 {
+  margin: 0;
+  font-size: 1.35rem;
+}
+
+.sos-close-btn {
+  appearance: none;
+  width: 34px;
+  height: 34px;
+  border-radius: 10px;
+  border: 1px solid rgba(255, 255, 255, 0.35);
+  background: rgba(255, 255, 255, 0.14);
+  color: #ffffff;
+  font-size: 1rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.sos-modal-body {
+  padding: 22px 24px 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.sos-patient-header {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.sos-patient-header h3 {
+  margin: 0 0 4px;
+  font-size: 1.18rem;
+}
+
+.sos-subline,
+.sos-address {
+  margin: 2px 0 0;
+  font-size: 0.88rem;
+  color: var(--text-secondary);
+}
+
+.sos-info-block {
+  padding: 13px 15px;
+  border-radius: 12px;
+  background: var(--bg-quote);
+  border: 1px solid var(--border-subtle);
+}
+
+.sos-info-block.is-danger {
+  background: #fff3f4;
+  border-color: rgba(217, 45, 56, 0.32);
+}
+
+.sos-block-label {
+  font-size: 0.75rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--text-muted);
+  margin-bottom: 4px;
+}
+
+.sos-info-block.is-danger .sos-block-label {
+  color: #b91c26;
+}
+
+.sos-info-block p {
+  margin: 0;
+  font-size: 0.92rem;
+  color: var(--text-primary);
+  white-space: pre-line;
+}
+
+.sos-actions {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+  margin-top: 4px;
+}
+
+.sos-call-link {
+  text-decoration: none;
+  text-align: center;
+}
+
+@media (max-width: 640px) {
+  .medcard-grid,
+  .sos-actions {
+    grid-template-columns: 1fr;
+  }
+
+  .patients-search-input {
+    width: 100%;
+    min-width: 0;
+  }
+}
+
+
+/* === Колокольчик уведомлений (Медперсонал) и кнопка «Қаралды / Снять тревогу» === */
+.sound-toggle {
+  position: relative;
+  z-index: 6;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 40px;
+  min-height: 36px;
+  padding: 6px 10px;
+  cursor: pointer;
+  pointer-events: auto;
+  transition: background-color 0.16s ease, border-color 0.16s ease, transform 0.12s ease, opacity 0.16s ease;
+}
+
+.sound-toggle:active {
+  transform: scale(0.95);
+}
+
+.sound-toggle.is-sound-on {
+  background: #ecfdf5;
+  border-color: #6ee7b7;
+  color: #065f46;
+}
+
+.sound-toggle.is-sound-off {
+  background: #f8fafc;
+  border-color: #cbd5e1;
+  color: #64748b;
+  opacity: 0.72;
+}
+
+.sound-alert-badge {
+  position: absolute;
+  top: -6px;
+  right: -6px;
+  min-width: 19px;
+  height: 19px;
+  padding: 0 5px;
+  border-radius: 999px;
+  background: #dc2626;
+  color: #ffffff;
+  font-size: 11px;
+  font-weight: 800;
+  line-height: 19px;
+  text-align: center;
+  box-shadow: 0 2px 6px rgba(220, 38, 38, 0.45);
+  pointer-events: none;
+}
+
+.resolve-row {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 10px;
+  margin-top: 12px;
+  padding-top: 10px;
+  border-top: 1px dashed #e2e8f0;
+}
+
+.btn-resolve {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 7px 14px;
+  border-radius: 10px;
+  border: 1px solid #10b981;
+  background: #ecfdf5;
+  color: #065f46;
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background-color 0.16s ease, color 0.16s ease, transform 0.12s ease;
+}
+
+.btn-resolve:hover:not(:disabled) {
+  background: #10b981;
+  color: #ffffff;
+}
+
+.btn-resolve:disabled {
+  opacity: 0.6;
+  cursor: wait;
+}
+
+.badge-resolved {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: #dcfce7;
+  color: #166534;
+  border: 1px solid #86efac;
+  font-size: 12px;
+  font-weight: 700;
+}

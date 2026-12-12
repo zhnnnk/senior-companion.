@@ -106,8 +106,41 @@
       relativeContactsTitle: "Туысқандарды / алушыларды байланыстыру",
       relativeContactsSubtitle:
         "Жақыныңызға көңіл бөлу қажет болғанда, бот сіздің Telegram-ыңызға жылы ескертпе жібереді.",
-      settingsDrawerBtn: "⚙️ Баптаулар",
-      drawerTitle: "⚙️ Баптаулар",
+      settingsDrawerBtn: "Қатынау",
+      accessBtnRelative: "Қатынау",
+      accessBtnStaff: "Пациенттер және қатынау",
+      drawerTitle: "Қатынау",
+      tabHome: "Басты бет",
+      tabMedcard: "Медкарта",
+      tabHistory: "Тарих",
+      sosBtn: "SOS — 103",
+      sosModalEyebrow: "ЖЕДЕЛ ЖӘРДЕМ БРИГАДАСЫНА АРНАЛҒАН КАРТА",
+      sosModalTitle: "🚨 SOS — 103",
+      sosLatestAiLabel: "ЖИ-дің соңғы қорытындысы",
+      sosCall103Btn: "📞 103-ке қоңырау шалу",
+      sosCopyBtn: "📋 Диспетчерге қорытындыны көшіру",
+      sosCopiedToast: "Жедел жәрдем диспетчеріне арналған қорытынды көшірілді!",
+      sosNoAiYet: "Әзірге ЖИ қорытындысы жоқ",
+      patientSearchPlaceholder: "Пациентті аты бойынша іздеу...",
+      historyTitle: "Өткен күндердің есептер тарихы",
+      historySearchPlaceholder: "Мәтін бойынша іздеу...",
+      historyEmpty: "Тарихта әзірге есептер жоқ.",
+      scheduleModeLabel: "Қайталану режимі",
+      scheduleDaily: "Күн сайын",
+      scheduleOnce: "Бір реттік",
+      scheduleDateLabel: "Күні (ЖЖЖЖ-АА-КК)",
+      medcardAgeLabel: "Жасы:",
+      medcardBloodLabel: "Қан тобы:",
+      medcardAllergiesLabel: "Дәрілерге аллергия",
+      medcardChronicLabel: "Созылмалы аурулар",
+      medcardMedsLabel: "Қабылдайтын дәрілер тізімі",
+      medcardAddressLabel: "Мекенжайы",
+      medcardPhotoLabel: "Пациент фотосы",
+      medcardFullNameLabel: "Аты-жөні (ТАӘ)",
+      medcardEditBtn: "Өңдеу",
+      medcardSaveBtn: "Медкартаны сақтау",
+      medcardSavedToast: "Медкарта сәтті сақталды",
+      medcardNotSpecified: "Көрсетілмеген",
       drawerContactsTitle: "Туысқандарды / алушыларды байланыстыру",
       drawerContactsSubtitle:
         "Туыстары мен медперсонал 🟡 Назар және 🔴 Дабыл кезінде хабарлама алады.",
@@ -158,13 +191,13 @@
       toastPlanUpdated: "Дәрігер тағайындауы жаңартылды",
       toastContactSaved: "Хабарлама алушы сақталды",
       // Дабылды өңдеу
-      resolveBtn: "✅ Дабыл өңделді",
+      resolveBtn: "✓ Қаралды",
       resolvingBtn: "Сақталуда...",
-      resolvedBadge: "Шешілді",
-      resolvedAtText: "Өңделді: {time}",
-      resolveSaved: "Дабыл өңделді деп белгіленді",
+      resolvedBadge: "✓ Қаралды",
+      resolvedAtText: "Қаралды: {time}",
+      resolveSaved: "Дабыл «Қаралды» деп белгіленді",
       resolveSavedLocally:
-        "Белгі тек осы браузерде сақталды. Supabase-те supabase/migrations ішіндегі SQL-скриптті орындаңыз.",
+        "Белгі жергілікті түрде сақталды. Supabase-те SQL-миграцияны орындаңыз.",
       // Жылдам байланыс
       callBtn: "Қоңырау шалу",
       telegramBtn: "Telegram-ға жазу",
@@ -189,8 +222,8 @@
       emergencyMore: "Тағы {n} өңделмеген дабыл",
       emergencyClose: "Жабу",
       toastNewAlarm: "🔴 Жаңа дабыл:",
-      soundOn: "Дабыл дыбысы қосулы",
-      soundOff: "Дабыл дыбысы өшірулі",
+      soundOn: "🔔 Дыбыстық дабыл қосылды",
+      soundOff: "🔕 Дыбыстық дабыл өшірілді",
     },
     ru: {
       pageTitle: "Senior Companion — Мониторинг состояния близкого",
@@ -289,8 +322,41 @@
       relativeContactsTitle: "Привязка родственников / получателей",
       relativeContactsSubtitle:
         "Укажите свой Telegram Chat ID или Email, чтобы получать тёплые уведомления, когда близкому нужно внимание.",
-      settingsDrawerBtn: "⚙️ Настройки",
-      drawerTitle: "⚙️ Настройки",
+      settingsDrawerBtn: "Доступ",
+      accessBtnRelative: "Доступ",
+      accessBtnStaff: "Пациенты и доступ",
+      drawerTitle: "Доступ",
+      tabHome: "Главная",
+      tabMedcard: "Медкарта",
+      tabHistory: "История",
+      sosBtn: "SOS — 103",
+      sosModalEyebrow: "ЭКСТРЕННАЯ КАРТОЧКА ДЛЯ БРИГАДЫ СКОРОЙ ПОМОЩИ",
+      sosModalTitle: "🚨 SOS — 103",
+      sosLatestAiLabel: "Последнее заключение ИИ",
+      sosCall103Btn: "📞 Позвонить 103",
+      sosCopyBtn: "📋 Скопировать сводку для диспетчера",
+      sosCopiedToast: "Сводка для диспетчера скорой помощи скопирована!",
+      sosNoAiYet: "Заключений ИИ пока нет",
+      patientSearchPlaceholder: "Поиск пациента по имени...",
+      historyTitle: "История отчётов за предыдущие дни",
+      historySearchPlaceholder: "Поиск по тексту отчёта...",
+      historyEmpty: "В истории пока нет отчётов.",
+      scheduleModeLabel: "Режим повторения",
+      scheduleDaily: "Каждый день",
+      scheduleOnce: "Одноразовая",
+      scheduleDateLabel: "Дата (ГГГГ-ММ-ДД)",
+      medcardAgeLabel: "Возраст:",
+      medcardBloodLabel: "Группа крови:",
+      medcardAllergiesLabel: "Аллергии на лекарства",
+      medcardChronicLabel: "Хронические заболевания",
+      medcardMedsLabel: "Список принимаемых лекарств",
+      medcardAddressLabel: "Адрес проживания",
+      medcardPhotoLabel: "Фотография пациента",
+      medcardFullNameLabel: "ФИО пациента",
+      medcardEditBtn: "Редактировать",
+      medcardSaveBtn: "Сохранить медкарту",
+      medcardSavedToast: "Медкарта успешно сохранена",
+      medcardNotSpecified: "Не указано",
       drawerContactsTitle: "Привязка родственников / получателей",
       drawerContactsSubtitle:
         "Родственники и медперсонал получают оповещения при статусах 🟡 Внимание и 🔴 Тревога.",
@@ -341,13 +407,13 @@
       toastPlanUpdated: "Назначение врача обновлено",
       toastContactSaved: "Получатель уведомлений сохранён",
       // Обработка тревоги
-      resolveBtn: "✅ Тревога обработана",
+      resolveBtn: "✓ Снять тревогу",
       resolvingBtn: "Сохраняем...",
-      resolvedBadge: "Решено",
-      resolvedAtText: "Обработано в {time}",
-      resolveSaved: "Тревога отмечена как обработанная",
+      resolvedBadge: "✓ Проверено",
+      resolvedAtText: "Проверено: {time}",
+      resolveSaved: "Тревога снята и сохранена в истории",
       resolveSavedLocally:
-        "Отметка сохранена только в этом браузере. Выполните SQL-скрипт из supabase/migrations в Supabase.",
+        "Отметка сохранена локально. Выполните SQL-миграцию в Supabase.",
       // Быстрая связь
       callBtn: "Позвонить",
       telegramBtn: "Написать в Telegram",
@@ -372,8 +438,8 @@
       emergencyMore: "Ещё {n} необработанных тревог",
       emergencyClose: "Закрыть",
       toastNewAlarm: "🔴 Новая тревога:",
-      soundOn: "Звук тревоги включён",
-      soundOff: "Звук тревоги выключен",
+      soundOn: "🔔 Звук тревоги включён",
+      soundOff: "🔕 Звук тревоги выключен",
     },
   };
 
@@ -415,6 +481,12 @@
     audioCtx: null,
     localResolutions: loadLocalResolutions(),
     resolvingIds: new Set(),
+    activeTab: "home",
+    patientSearch: "",
+    historySearch: "",
+    profilePatients: [],
+    medicalCards: {},
+    pendingPhotoDataUrl: "",
   };
 
   function loadLocalResolutions() {
@@ -500,12 +572,64 @@
     userNameDisplay: document.getElementById("user-name-display"),
     userRoleBadge: document.getElementById("user-role-badge"),
     settingsDrawerBtn: document.getElementById("settings-drawer-btn"),
+    settingsDrawerBtnLabel: document.getElementById("settings-drawer-btn-label"),
+    settingsDrawerTitle: document.getElementById("settings-drawer-title"),
     settingsDrawerOverlay: document.getElementById("settings-drawer-overlay"),
     settingsDrawerClose: document.getElementById("settings-drawer-close"),
     logoutBtn: document.getElementById("logout-btn"),
+    sosBtn: document.getElementById("sos-btn"),
 
     staffPatientsBar: document.getElementById("staff-patients-bar"),
+    staffPatientSearch: document.getElementById("staff-patient-search"),
     staffPatientsList: document.getElementById("staff-patients-list"),
+
+    navTabs: Array.from(document.querySelectorAll(".nav-tab")),
+    tabHome: document.getElementById("tab-home"),
+    tabMedcard: document.getElementById("tab-medcard"),
+    tabHistory: document.getElementById("tab-history"),
+
+    planDateField: document.getElementById("plan-date-field"),
+    planDateInput: document.getElementById("plan-date-input"),
+
+    medcardPhotoImg: document.getElementById("medcard-photo-img"),
+    medcardPhotoInitials: document.getElementById("medcard-photo-initials"),
+    medcardFullname: document.getElementById("medcard-fullname"),
+    medcardAge: document.getElementById("medcard-age"),
+    medcardBloodType: document.getElementById("medcard-blood-type"),
+    medcardStaffActions: document.getElementById("medcard-staff-actions"),
+    medcardEditBtn: document.getElementById("medcard-edit-btn"),
+    medcardReadonlyGrid: document.getElementById("medcard-readonly-grid"),
+    medcardAllergies: document.getElementById("medcard-allergies"),
+    medcardChronic: document.getElementById("medcard-chronic"),
+    medcardMeds: document.getElementById("medcard-meds"),
+    medcardAddress: document.getElementById("medcard-address"),
+    medcardEditForm: document.getElementById("medcard-edit-form"),
+    medcardPhotoInput: document.getElementById("medcard-photo-input"),
+    medcardFullnameInput: document.getElementById("medcard-fullname-input"),
+    medcardAgeInput: document.getElementById("medcard-age-input"),
+    medcardBloodInput: document.getElementById("medcard-blood-input"),
+    medcardAllergiesInput: document.getElementById("medcard-allergies-input"),
+    medcardChronicInput: document.getElementById("medcard-chronic-input"),
+    medcardMedsInput: document.getElementById("medcard-meds-input"),
+    medcardAddressInput: document.getElementById("medcard-address-input"),
+    medcardCancelBtn: document.getElementById("medcard-cancel-btn"),
+
+    historyTotalCount: document.getElementById("history-total-count"),
+    historySearchInput: document.getElementById("history-search-input"),
+    historyFeed: document.getElementById("history-feed"),
+
+    sosModalOverlay: document.getElementById("sos-modal-overlay"),
+    sosModalClose: document.getElementById("sos-modal-close"),
+    sosPhotoImg: document.getElementById("sos-photo-img"),
+    sosPhotoInitials: document.getElementById("sos-photo-initials"),
+    sosFullname: document.getElementById("sos-fullname"),
+    sosAge: document.getElementById("sos-age"),
+    sosBlood: document.getElementById("sos-blood"),
+    sosAddress: document.getElementById("sos-address"),
+    sosAllergies: document.getElementById("sos-allergies"),
+    sosMeds: document.getElementById("sos-meds"),
+    sosLatestAi: document.getElementById("sos-latest-ai"),
+    sosCopyBtn: document.getElementById("sos-copy-btn"),
 
     dayStatusCard: document.getElementById("day-status-card"),
     dayStatusEmoji: document.getElementById("day-status-emoji"),
@@ -556,6 +680,8 @@
 
     emergencyBanner: document.getElementById("emergency-banner"),
     soundToggleBtn: document.getElementById("sound-toggle-btn"),
+    soundToggleIcon: document.getElementById("sound-toggle-icon"),
+    soundAlertBadge: document.getElementById("sound-alert-badge"),
     patientContactActions: document.getElementById("patient-contact-actions"),
     weekTrendCard: document.getElementById("week-trend-card"),
     weekTrendChart: document.getElementById("week-trend-chart"),
@@ -687,6 +813,29 @@
     els.staffPatientsBar.classList.toggle("hidden", !staff);
     els.contactRoleField.classList.toggle("hidden", !staff);
 
+    // Иконка колокольчика видна ТОЛЬКО для роли Медперсонал
+    if (els.soundToggleBtn) {
+      els.soundToggleBtn.classList.toggle("hidden", !staff);
+    }
+
+    // Ролевое название кнопки и заголовка боковой панели доступа
+    const accessTitle = staff ? t("accessBtnStaff") : t("accessBtnRelative");
+    if (els.settingsDrawerBtnLabel) {
+      els.settingsDrawerBtnLabel.textContent = accessTitle;
+    }
+    if (els.settingsDrawerTitle) {
+      els.settingsDrawerTitle.textContent = accessTitle;
+    }
+
+    // Вкладка Медкарта: редактирование только для медперсонала
+    if (els.medcardStaffActions) {
+      els.medcardStaffActions.classList.toggle("hidden", !staff);
+    }
+    if (!staff && els.medcardEditForm) {
+      els.medcardEditForm.classList.add("hidden");
+      if (els.medcardReadonlyGrid) els.medcardReadonlyGrid.classList.remove("hidden");
+    }
+
     if (!staff) {
       els.contactRoleInput.value = "relative";
       els.contactsPanelTitle.textContent = t("relativeContactsTitle");
@@ -738,10 +887,16 @@
       }
     });
 
+    if (els.staffPatientSearch) {
+      els.staffPatientSearch.placeholder = t("patientSearchPlaceholder");
+    }
+    if (els.historySearchInput) {
+      els.historySearchInput.placeholder = t("historySearchPlaceholder");
+    }
+
     els.planSubmitBtn.textContent = els.planEditId.value ? t("updatePlanBtn") : t("savePlanBtn");
     setConnectionStatus(state.connectionKind, state.connectionKey);
 
-    // Перерисовываем подписи внутри слотов, сохраняя введённые значения
     if (els.planSlotsContainer.children.length > 0) {
       const current = readPlanSlots().map((s) => ({
         time: s.scheduled_time || "09:00",
@@ -870,9 +1025,11 @@
       if (!clean || WILDCARD_PATIENTS.has(key)) return;
       if (!byKey.has(key)) byKey.set(key, clean);
     };
+    (state.profilePatients || []).forEach((name) => addName(name));
     state.carePlans.forEach((p) => addName(p.patient_name));
     state.checkins.forEach((c) => addName(c.senior_name));
-    return Array.from(byKey.values());
+    Object.values(state.medicalCards || {}).forEach((card) => addName(card?.patient_name));
+    return Array.from(byKey.values()).sort((a, b) => a.localeCompare(b, state.lang === "ru" ? "ru" : "kk"));
   }
 
   function syncFormsToSelectedPatient() {
@@ -895,31 +1052,182 @@
 
   function renderStaffPatientsBar() {
     if (!isStaff()) return;
-    const list = collectUniquePatients();
+    const allList = collectUniquePatients();
 
-    if (list.length === 0) {
+    if (allList.length === 0) {
       state.selectedPatient = "all";
       els.staffPatientsList.innerHTML = `<span class="entity-meta">${t("noPatientsYet")}</span>`;
       return;
     }
 
-    // Если выбранный ранее пациент был удалён, сбрасываем на "all"
     if (
       state.selectedPatient !== "all" &&
-      !list.some((name) => normalizePatientKey(name) === normalizePatientKey(state.selectedPatient))
+      !allList.some((name) => normalizePatientKey(name) === normalizePatientKey(state.selectedPatient))
     ) {
       state.selectedPatient = "all";
     }
 
+    const q = String(state.patientSearch || "").trim().toLowerCase();
+    const visibleList = q ? allList.filter((name) => name.toLowerCase().includes(q)) : allList;
+
     els.staffPatientsList.innerHTML = [
-      `<button class="patient-chip ${state.selectedPatient === "all" ? "active" : ""}" data-patient="all" type="button">${t("allPatientsBtn")}</button>`,
-      ...list.map((name) => {
+      `<button class="patient-chip ${state.selectedPatient === "all" ? "active" : ""}" data-patient="all" type="button">${t("allPatientsBtn")} (${allList.length})</button>`,
+      ...visibleList.map((name) => {
         const isActive =
           state.selectedPatient !== "all" &&
           normalizePatientKey(state.selectedPatient) === normalizePatientKey(name);
         return `<button class="patient-chip ${isActive ? "active" : ""}" data-patient="${escapeHtml(name)}" type="button">${escapeHtml(name)}</button>`;
       }),
     ].join("");
+  }
+
+  function saveLocalResolutions() {
+    try {
+      safeStorageSet(STORAGE_RESOLVED_KEY, JSON.stringify(state.localResolutions || {}));
+    } catch (_) {}
+  }
+
+  function isCheckinResolved(item) {
+    if (!item) return false;
+    return (
+      item.is_resolved === true ||
+      Boolean(item.resolved_at) ||
+      Boolean(state.localResolutions && state.localResolutions[String(item.id)])
+    );
+  }
+
+  function getResolvedAt(item) {
+    if (!item) return "";
+    return (
+      item.resolved_at ||
+      (state.localResolutions && state.localResolutions[String(item.id)]) ||
+      ""
+    );
+  }
+
+  // Вычисляет активный (не снятый и не перекрытый более новым «green») уровень риска для списка отчётов одного пациента
+  function computeActiveRiskForPatientItems(itemsDesc) {
+    if (!itemsDesc || itemsDesc.length === 0) return null;
+    // Если самый последний ответ пациента спокойный (green) — тревога автоматически снята
+    if (itemsDesc[0].risk_level === "green") {
+      return "green";
+    }
+    let worst = null;
+    for (const item of itemsDesc) {
+      if (item.risk_level === "green") break;
+      if (isCheckinResolved(item)) continue;
+      const meta = getRiskMeta(item.risk_level);
+      if (!worst || meta.priority > worst.priority) worst = meta;
+    }
+    return worst ? worst.priority === 3 ? "red" : "yellow" : "green";
+  }
+
+  // Считает количество активных необработанных тревог («Назар» и «Дабыл») для бейджа колокольчика
+  function getActiveUnresolvedAlertsCount() {
+    const byPatient = new Map();
+    for (const item of state.checkins) {
+      const key = normalizePatientKey(item.senior_name) || "_default";
+      if (!byPatient.has(key)) byPatient.set(key, []);
+      byPatient.get(key).push(item);
+    }
+    let count = 0;
+    for (const items of byPatient.values()) {
+      for (const item of items) {
+        if (item.risk_level === "green") break;
+        if ((item.risk_level === "yellow" || item.risk_level === "red") && !isCheckinResolved(item)) {
+          count += 1;
+        }
+      }
+    }
+    return count;
+  }
+
+  function playAlertTone(kind = "test") {
+    try {
+      const AudioCtx = window.AudioContext || window.webkitAudioContext;
+      if (!AudioCtx) return;
+      if (!state.audioCtx) state.audioCtx = new AudioCtx();
+      const ctx = state.audioCtx;
+      if (ctx.state === "suspended") {
+        ctx.resume().catch(() => {});
+      }
+      const now = ctx.currentTime;
+      const notes =
+        kind === "alarm"
+          ? [
+              { freq: 880, start: 0, dur: 0.14 },
+              { freq: 660, start: 0.18, dur: 0.18 },
+            ]
+          : [
+              { freq: 784, start: 0, dur: 0.09 },
+              { freq: 1046.5, start: 0.1, dur: 0.12 },
+            ];
+      for (const note of notes) {
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
+        osc.type = "sine";
+        osc.frequency.setValueAtTime(note.freq, now + note.start);
+        gain.gain.setValueAtTime(0.001, now + note.start);
+        gain.gain.exponentialRampToValueAtTime(0.14, now + note.start + 0.02);
+        gain.gain.exponentialRampToValueAtTime(0.001, now + note.start + note.dur);
+        osc.connect(gain);
+        gain.connect(ctx.destination);
+        osc.start(now + note.start);
+        osc.stop(now + note.start + note.dur + 0.02);
+      }
+    } catch (_) {}
+  }
+
+  function updateSoundToggleUi() {
+    if (!els.soundToggleBtn) return;
+    const on = Boolean(state.soundEnabled);
+    els.soundToggleBtn.setAttribute("aria-pressed", String(on));
+    els.soundToggleBtn.classList.toggle("is-sound-on", on);
+    els.soundToggleBtn.classList.toggle("is-sound-off", !on);
+    if (els.soundToggleIcon) {
+      els.soundToggleIcon.textContent = on ? "🔔" : "🔕";
+    }
+    if (els.soundAlertBadge) {
+      const activeCount = getActiveUnresolvedAlertsCount();
+      els.soundAlertBadge.textContent = activeCount > 99 ? "99+" : String(activeCount);
+      els.soundAlertBadge.classList.toggle("hidden", activeCount <= 0);
+    }
+  }
+
+  async function handleResolveCheckin(checkinId) {
+    if (!checkinId) return;
+    const key = String(checkinId);
+    if (state.resolvingIds.has(key)) return;
+    state.resolvingIds.add(key);
+
+    const resolvedAt = new Date().toISOString();
+    state.localResolutions[key] = resolvedAt;
+    saveLocalResolutions();
+
+    const target = state.checkins.find((c) => String(c.id) === key);
+    if (target) {
+      target.is_resolved = true;
+      target.resolved_at = resolvedAt;
+    }
+
+    renderSummary();
+    renderFeed();
+    renderHistory();
+    updateSoundToggleUi();
+
+    let savedRemote = false;
+    if (state.supabaseClient && state.user) {
+      try {
+        const { error } = await state.supabaseClient
+          .from("checkins")
+          .update({ is_resolved: true, resolved_at: resolvedAt })
+          .eq("id", checkinId);
+        if (!error) savedRemote = true;
+      } catch (_) {}
+    }
+
+    state.resolvingIds.delete(key);
+    showToast(savedRemote ? t("resolveSaved") : t("resolveSavedLocally"));
   }
 
   function renderSummary() {
@@ -951,10 +1259,23 @@
       els.dayStatusTitle.textContent = t("noTodayTitle");
       els.dayStatusDesc.textContent = t("noTodayLiveDesc");
     } else {
+      // Учитываем автовосстановление при новом спокойном ответе (green) и ручное закрытие (is_resolved)
       let worst = getRiskMeta("green");
-      for (const item of todayItems) {
-        const meta = getRiskMeta(item.risk_level);
-        if (meta.priority > worst.priority) worst = meta;
+      if (isStaff() && state.selectedPatient === "all") {
+        const byPatient = new Map();
+        for (const item of todayItems) {
+          const pKey = normalizePatientKey(item.senior_name) || "_default";
+          if (!byPatient.has(pKey)) byPatient.set(pKey, []);
+          byPatient.get(pKey).push(item);
+        }
+        for (const pItems of byPatient.values()) {
+          const level = computeActiveRiskForPatientItems(pItems) || "green";
+          const meta = getRiskMeta(level);
+          if (meta.priority > worst.priority) worst = meta;
+        }
+      } else {
+        const level = computeActiveRiskForPatientItems(todayItems) || "green";
+        worst = getRiskMeta(level);
       }
       els.dayStatusCard.classList.add(worst.toneClass);
       els.dayStatusEmoji.textContent = worst.emoji;
@@ -1029,12 +1350,17 @@
         const tgBadge = chatId
           ? `<span class="time-chip tg-chip-ok">✓ TG: ${escapeHtml(chatId)}</span>`
           : `<span class="time-chip tg-chip-missing">${t("tgMissing")}</span>`;
+        const isOnce = plan.schedule_type === "once";
+        const modeBadge = isOnce
+          ? `<span class="time-chip role-chip-relative">📅 ${t("scheduleOnce")}${plan.scheduled_date ? `: ${escapeHtml(plan.scheduled_date)}` : ""}</span>`
+          : `<span class="time-chip">🔁 ${t("scheduleDaily")}</span>`;
 
         return `
           <div class="entity-item${pausedClass}">
             <div class="entity-top">
               <div class="entity-title-row">
                 <span class="time-chip">⏰ ${escapeHtml(plan.scheduled_time)} · ${t("almatyLabel")}</span>
+                ${modeBadge}
                 <span class="time-chip">${langTag(plan.language)}</span>
                 ${tgBadge}
                 <strong>${escapeHtml(plan.staff_name)}</strong>
@@ -1107,6 +1433,142 @@
       .join("");
   }
 
+  // Двуязычный словарь для резервного перевода типовых статусов настроения (если в старых строках БД нет *_kk / *_ru)
+  const EMOTION_DICT = [
+    { kk: "Сабырлы", ru: "Спокойное" },
+    { kk: "Жақсы көңіл-күй", ru: "Хорошее настроение" },
+    { kk: "Тұрақты", ru: "Стабильное" },
+    { kk: "Жоғары мазасыздық", ru: "Повышенная тревожность" },
+    { kk: "Мазасыздық", ru: "Тревожность" },
+    { kk: "Шаршау", ru: "Усталость" },
+    { kk: "Әлсіздік", ru: "Слабость" },
+    { kk: "Абдырау", ru: "Растерянность" },
+    { kk: "Көңілсіздік", ru: "Подавленность" },
+    { kk: "Ұйқылы", ru: "Сонливость" },
+  ];
+
+  function translateEmotionFallback(raw) {
+    const clean = String(raw || "").trim();
+    if (!clean) return "";
+    const low = clean.toLowerCase();
+    const hit = EMOTION_DICT.find(
+      (row) => row.kk.toLowerCase() === low || row.ru.toLowerCase() === low
+    );
+    return hit ? hit[state.lang] : clean;
+  }
+
+  function pickLocalizedField(item, baseField) {
+    if (!item) return "";
+    const langKey = `${baseField}_${state.lang}`;
+    const otherKey = `${baseField}_${state.lang === "kk" ? "ru" : "kk"}`;
+    const primary = String(item[langKey] || "").trim();
+    if (primary) return primary;
+    const base = String(item[baseField] || "").trim();
+    if (base) {
+      return baseField === "emotional_state" ? translateEmotionFallback(base) : base;
+    }
+    const secondary = String(item[otherKey] || "").trim();
+    return baseField === "emotional_state" ? translateEmotionFallback(secondary) : secondary;
+  }
+
+  function renderCheckinCardHtml(item, staff) {
+    const meta = getRiskMeta(item.risk_level);
+    const isNewClass = item.id === state.newestId ? " is-new" : "";
+    const emotionText = pickLocalizedField(item, "emotional_state");
+    const summaryText = pickLocalizedField(item, "summary");
+    const clinicalText = pickLocalizedField(item, "clinical_summary");
+    const relativeText = pickLocalizedField(item, "relative_alert_text");
+    const adviceText = pickLocalizedField(item, "advice_for_family");
+
+    const summaryBlocks = staff
+      ? `
+        <div class="dual-summary-grid">
+          ${
+            clinicalText
+              ? `<div class="clinical-block"><div class="clinical-header">${t("clinicalHeader")}</div><p class="dual-summary-text">${escapeHtml(clinicalText)}</p></div>`
+              : ""
+          }
+          ${
+            relativeText
+              ? `<div class="relative-block"><div class="relative-header">${t("relativeHeader")}</div><p class="dual-summary-text">${escapeHtml(relativeText)}</p></div>`
+              : ""
+          }
+        </div>
+      `
+      : relativeText
+        ? `<div class="relative-block" style="margin-bottom:14px"><div class="relative-header">${t("relativeHeader")}</div><p class="dual-summary-text">${escapeHtml(relativeText)}</p></div>`
+        : "";
+
+    return `
+      <article class="report-card${isNewClass}">
+        <header class="report-header">
+          <div class="report-author">
+            <span class="report-name">${escapeHtml(item.senior_name || t("defaultSenior"))}</span>
+            <time class="report-time" datetime="${escapeHtml(item.created_at)}">${escapeHtml(
+              formatDateTime(item.created_at)
+            )}</time>
+            ${item.detected_language ? `<span class="time-chip">${langTag(item.detected_language)}</span>` : ""}
+            ${staff && item.staff_name ? `<span class="badge badge-staff">🩺 ${escapeHtml(item.staff_name)}</span>` : ""}
+          </div>
+          <div class="report-badges">
+            <span class="badge ${meta.badgeClass}">${meta.emoji} ${meta.label}</span>
+            ${emotionText ? `<span class="badge badge-emotion">🧠 ${escapeHtml(emotionText)}</span>` : ""}
+            ${staff ? renderSpeechClarityBadge(item.speech_clarity) : ""}
+            ${renderMedsBadge(item.meds_taken)}
+          </div>
+        </header>
+
+        <p class="report-summary">${escapeHtml(summaryText)}</p>
+
+        ${summaryBlocks}
+
+        <div class="transcript-block">
+          <div class="block-label">${t("transcriptLabel")}</div>
+          <p class="transcript-text">«${escapeHtml(item.transcript)}»</p>
+          ${
+            staff && item.speech_notes
+              ? `<p class="speech-notes-line"><strong>${t("dictionLabel")}</strong> ${escapeHtml(item.speech_notes)}</p>`
+              : ""
+          }
+        </div>
+
+        ${
+          item.ai_reply
+            ? `<details class="ai-reply-details"><summary>${t("aiReplyToggle")}</summary><p>${escapeHtml(item.ai_reply)}</p></details>`
+            : ""
+        }
+
+        <div class="advice-block">
+          <div class="advice-header">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20" />
+            </svg>
+            <span>${t("adviceHeader")}</span>
+          </div>
+          <p class="advice-text">${escapeHtml(adviceText)}</p>
+        </div>
+
+        ${
+          item.risk_level === "yellow" || item.risk_level === "red"
+            ? (() => {
+                const resolved = isCheckinResolved(item);
+                const resolvedAt = getResolvedAt(item);
+                if (resolved) {
+                  const timeStr = resolvedAt ? formatDateTime(resolvedAt) : "";
+                  const label = timeStr
+                    ? t("resolvedAtText").replace("{time}", timeStr)
+                    : t("resolvedBadge");
+                  return `<div class="resolve-row"><span class="badge-resolved">${escapeHtml(label)}</span></div>`;
+                }
+                const busy = state.resolvingIds.has(String(item.id));
+                return `<div class="resolve-row"><button class="btn-resolve" data-resolve-id="${escapeHtml(item.id)}" type="button" ${busy ? "disabled" : ""}>${escapeHtml(busy ? t("resolvingBtn") : t("resolveBtn"))}</button></div>`;
+              })()
+            : ""
+        }
+      </article>
+    `;
+  }
+
   function renderFeed() {
     const scoped = getScopedCheckins();
     const filtered =
@@ -1126,83 +1588,385 @@
     }
 
     const staff = isStaff();
+    els.reportsFeed.innerHTML = filtered.map((item) => renderCheckinCardHtml(item, staff)).join("");
+  }
 
-    els.reportsFeed.innerHTML = filtered
-      .map((item) => {
-        const meta = getRiskMeta(item.risk_level);
-        const isNewClass = item.id === state.newestId ? " is-new" : "";
+  // Вкладки: Басты бет / Медкарта / Тарих
+  function switchTab(tabName) {
+    const allowed = ["home", "medcard", "history"];
+    const next = allowed.includes(tabName) ? tabName : "home";
+    state.activeTab = next;
 
-        const summaryBlocks = staff
-          ? `
-            <div class="dual-summary-grid">
-              ${
-                item.clinical_summary
-                  ? `<div class="clinical-block"><div class="clinical-header">${t("clinicalHeader")}</div><p class="dual-summary-text">${escapeHtml(item.clinical_summary)}</p></div>`
-                  : ""
-              }
-              ${
-                item.relative_alert_text
-                  ? `<div class="relative-block"><div class="relative-header">${t("relativeHeader")}</div><p class="dual-summary-text">${escapeHtml(item.relative_alert_text)}</p></div>`
-                  : ""
-              }
-            </div>
-          `
-          : item.relative_alert_text
-            ? `<div class="relative-block" style="margin-bottom:14px"><div class="relative-header">${t("relativeHeader")}</div><p class="dual-summary-text">${escapeHtml(item.relative_alert_text)}</p></div>`
-            : "";
+    els.navTabs.forEach((btn) => {
+      const active = btn.dataset.tab === next;
+      btn.classList.toggle("active", active);
+      btn.setAttribute("aria-selected", String(active));
+    });
+    if (els.tabHome) els.tabHome.classList.toggle("hidden", next !== "home");
+    if (els.tabMedcard) els.tabMedcard.classList.toggle("hidden", next !== "medcard");
+    if (els.tabHistory) els.tabHistory.classList.toggle("hidden", next !== "history");
 
-        return `
-          <article class="report-card${isNewClass}">
-            <header class="report-header">
-              <div class="report-author">
-                <span class="report-name">${escapeHtml(item.senior_name || t("defaultSenior"))}</span>
-                <time class="report-time" datetime="${escapeHtml(item.created_at)}">${escapeHtml(
-                  formatDateTime(item.created_at)
-                )}</time>
-                ${item.detected_language ? `<span class="time-chip">${langTag(item.detected_language)}</span>` : ""}
-                ${staff && item.staff_name ? `<span class="badge badge-staff">🩺 ${escapeHtml(item.staff_name)}</span>` : ""}
-              </div>
-              <div class="report-badges">
-                <span class="badge ${meta.badgeClass}">${meta.emoji} ${meta.label}</span>
-                ${item.emotional_state ? `<span class="badge badge-emotion">🧠 ${escapeHtml(item.emotional_state)}</span>` : ""}
-                ${staff ? renderSpeechClarityBadge(item.speech_clarity) : ""}
-                ${renderMedsBadge(item.meds_taken)}
-              </div>
-            </header>
+    if (next === "medcard") renderMedcard();
+    if (next === "history") renderHistory();
+  }
 
-            <p class="report-summary">${escapeHtml(item.summary)}</p>
+  // Медкарта пациента (с резервным локальным хранилищем)
+  const STORAGE_MEDCARDS_KEY = "sc_medcards_v1";
 
-            ${summaryBlocks}
+  function loadLocalMedcards() {
+    try {
+      const raw = safeStorageGet(STORAGE_MEDCARDS_KEY);
+      return raw ? JSON.parse(raw) : {};
+    } catch (_) {
+      return {};
+    }
+  }
 
-            <div class="transcript-block">
-              <div class="block-label">${t("transcriptLabel")}</div>
-              <p class="transcript-text">«${escapeHtml(item.transcript)}»</p>
-              ${
-                staff && item.speech_notes
-                  ? `<p class="speech-notes-line"><strong>${t("dictionLabel")}</strong> ${escapeHtml(item.speech_notes)}</p>`
-                  : ""
-              }
-            </div>
+  function saveLocalMedcards(map) {
+    try {
+      safeStorageSet(STORAGE_MEDCARDS_KEY, JSON.stringify(map || {}));
+    } catch (_) {}
+  }
 
-            ${
-              item.ai_reply
-                ? `<details class="ai-reply-details"><summary>${t("aiReplyToggle")}</summary><p>${escapeHtml(item.ai_reply)}</p></details>`
-                : ""
-            }
+  function getActivePatientNameForCard() {
+    if (isStaff()) {
+      if (state.selectedPatient && state.selectedPatient !== "all") {
+        return state.selectedPatient;
+      }
+      const list = collectUniquePatients();
+      return list[0] || "";
+    }
+    const pName = String(state.profile?.patient_name || "").trim();
+    if (pName && !WILDCARD_PATIENTS.has(normalizePatientKey(pName))) return pName;
+    const scoped = getScopedCheckins();
+    return scoped[0]?.senior_name || "";
+  }
 
-            <div class="advice-block">
-              <div class="advice-header">
-                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                  <path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20" />
-                </svg>
-                <span>${t("adviceHeader")}</span>
-              </div>
-              <p class="advice-text">${escapeHtml(item.advice_for_family)}</p>
-            </div>
-          </article>
-        `;
-      })
+  function getMedcardForPatient(patientName) {
+    const key = normalizePatientKey(patientName);
+    if (!key) return null;
+    return (state.medicalCards && state.medicalCards[key]) || null;
+  }
+
+  function getInitials(name) {
+    const clean = String(name || "").trim();
+    if (!clean) return "👤";
+    return clean
+      .split(/\s+/)
+      .slice(0, 2)
+      .map((part) => part[0]?.toUpperCase() || "")
       .join("");
+  }
+
+  function setPhotoAvatar(imgEl, initialsEl, photoUrl, displayName) {
+    if (!imgEl || !initialsEl) return;
+    if (photoUrl) {
+      imgEl.src = photoUrl;
+      imgEl.classList.remove("hidden");
+      initialsEl.classList.add("hidden");
+    } else {
+      imgEl.src = "";
+      imgEl.classList.add("hidden");
+      initialsEl.textContent = getInitials(displayName);
+      initialsEl.classList.remove("hidden");
+    }
+  }
+
+  function renderMedcard() {
+    if (!els.medcardFullname) return;
+    const patientName = getActivePatientNameForCard();
+    const card = getMedcardForPatient(patientName) || {};
+    const displayName = card.full_name || patientName || t("defaultSenior");
+    const fallback = t("medcardNotSpecified");
+
+    setPhotoAvatar(els.medcardPhotoImg, els.medcardPhotoInitials, card.photo_url, displayName);
+    els.medcardFullname.textContent = displayName;
+    els.medcardAge.textContent = card.age ? String(card.age) : "—";
+    els.medcardBloodType.textContent = card.blood_type || "—";
+    els.medcardAllergies.textContent = card.allergies || fallback;
+    els.medcardChronic.textContent = card.chronic_diseases || fallback;
+    els.medcardMeds.textContent = card.medications || fallback;
+    els.medcardAddress.textContent = card.address || fallback;
+
+    if (els.medcardStaffActions) {
+      els.medcardStaffActions.classList.toggle("hidden", !isStaff());
+    }
+  }
+
+  function openMedcardEdit() {
+    if (!isStaff() || !els.medcardEditForm) return;
+    const patientName = getActivePatientNameForCard();
+    const card = getMedcardForPatient(patientName) || {};
+    state.pendingPhotoDataUrl = card.photo_url || null;
+
+    els.medcardFullnameInput.value = card.full_name || patientName || "";
+    els.medcardAgeInput.value = card.age || "";
+    els.medcardBloodInput.value = card.blood_type || "";
+    els.medcardAllergiesInput.value = card.allergies || "";
+    els.medcardChronicInput.value = card.chronic_diseases || "";
+    els.medcardMedsInput.value = card.medications || "";
+    els.medcardAddressInput.value = card.address || "";
+    if (els.medcardPhotoInput) els.medcardPhotoInput.value = "";
+
+    els.medcardReadonlyGrid.classList.add("hidden");
+    els.medcardEditForm.classList.remove("hidden");
+  }
+
+  function closeMedcardEdit() {
+    if (!els.medcardEditForm) return;
+    state.pendingPhotoDataUrl = null;
+    els.medcardEditForm.classList.add("hidden");
+    els.medcardReadonlyGrid.classList.remove("hidden");
+    renderMedcard();
+  }
+
+  function compressImageToDataUrl(file) {
+    return new Promise((resolve, reject) => {
+      const reader = new FileReader();
+      reader.onerror = () => reject(new Error("File read failed"));
+      reader.onload = () => {
+        const img = new Image();
+        img.onerror = () => reject(new Error("Image decode failed"));
+        img.onload = () => {
+          const maxDim = 360;
+          let w = img.width;
+          let h = img.height;
+          if (w > maxDim || h > maxDim) {
+            if (w >= h) {
+              h = Math.round((h * maxDim) / w);
+              w = maxDim;
+            } else {
+              w = Math.round((w * maxDim) / h);
+              h = maxDim;
+            }
+          }
+          const canvas = document.createElement("canvas");
+          canvas.width = w;
+          canvas.height = h;
+          const ctx = canvas.getContext("2d");
+          ctx.drawImage(img, 0, 0, w, h);
+          resolve(canvas.toDataURL("image/jpeg", 0.78));
+        };
+        img.src = reader.result;
+      };
+      reader.readAsDataURL(file);
+    });
+  }
+
+  async function handleMedcardPhotoChange(event) {
+    const file = event.target.files && event.target.files[0];
+    if (!file) return;
+    try {
+      const dataUrl = await compressImageToDataUrl(file);
+      state.pendingPhotoDataUrl = dataUrl;
+      setPhotoAvatar(
+        els.medcardPhotoImg,
+        els.medcardPhotoInitials,
+        dataUrl,
+        els.medcardFullnameInput.value || getActivePatientNameForCard()
+      );
+    } catch (err) {
+      console.error("Photo compression failed:", err);
+    }
+  }
+
+  async function handleMedcardSubmit(event) {
+    event.preventDefault();
+    if (!isStaff()) return;
+
+    const activeName = getActivePatientNameForCard() || els.medcardFullnameInput.value.trim();
+    if (!activeName) return;
+    const key = normalizePatientKey(activeName);
+    const existing = getMedcardForPatient(activeName) || {};
+
+    const payload = {
+      patient_name: activeName,
+      full_name: els.medcardFullnameInput.value.trim() || activeName,
+      age: els.medcardAgeInput.value ? Number(els.medcardAgeInput.value) : null,
+      blood_type: els.medcardBloodInput.value.trim() || null,
+      allergies: els.medcardAllergiesInput.value.trim() || null,
+      chronic_diseases: els.medcardChronicInput.value.trim() || null,
+      medications: els.medcardMedsInput.value.trim() || null,
+      address: els.medcardAddressInput.value.trim() || null,
+      photo_url: state.pendingPhotoDataUrl !== null ? state.pendingPhotoDataUrl : existing.photo_url || null,
+      updated_at: new Date().toISOString(),
+    };
+
+    state.medicalCards[key] = payload;
+    saveLocalMedcards(state.medicalCards);
+
+    if (state.supabaseClient && state.user) {
+      try {
+        const { error } = await state.supabaseClient
+          .from("medical_cards")
+          .upsert(payload, { onConflict: "patient_name" });
+        if (error) console.warn("medical_cards upsert fallback to local:", error.message);
+      } catch (_) {}
+    }
+
+    showToast(t("medcardSavedToast"));
+    closeMedcardEdit();
+    renderStaffPatientsBar();
+  }
+
+  // Вкладка «Тарих» — история всех отчётов с группировкой по дням и поиском
+  function formatDayHeading(isoString) {
+    if (!isoString) return "";
+    const d = new Date(isoString);
+    if (Number.isNaN(d.getTime())) return isoString;
+    const now = new Date();
+    const startOf = (dt) => new Date(dt.getFullYear(), dt.getMonth(), dt.getDate()).getTime();
+    const diffDays = Math.round((startOf(now) - startOf(d)) / 86400000);
+    if (diffDays === 0) return t("todayWord");
+    if (diffDays === 1) return t("yesterdayWord");
+    const locale = state.lang === "ru" ? "ru-RU" : "kk-KZ";
+    return d.toLocaleDateString(locale, { day: "numeric", month: "long", year: "numeric" });
+  }
+
+  function renderHistory() {
+    if (!els.historyFeed) return;
+    const scoped = getScopedCheckins();
+    const q = String(state.historySearch || "").trim().toLowerCase();
+
+    const filtered = q
+      ? scoped.filter((item) => {
+          const hay = [
+            item.senior_name,
+            item.transcript,
+            pickLocalizedField(item, "summary"),
+            pickLocalizedField(item, "clinical_summary"),
+            pickLocalizedField(item, "relative_alert_text"),
+            pickLocalizedField(item, "emotional_state"),
+          ]
+            .filter(Boolean)
+            .join(" ")
+            .toLowerCase();
+          return hay.includes(q);
+        })
+      : scoped;
+
+    if (els.historyTotalCount) {
+      els.historyTotalCount.textContent = String(filtered.length);
+    }
+
+    if (filtered.length === 0) {
+      els.historyFeed.innerHTML = `
+        <div class="empty-state">
+          <h3>${t("historyEmpty")}</h3>
+        </div>
+      `;
+      return;
+    }
+
+    const staff = isStaff();
+    const groups = new Map();
+    for (const item of filtered) {
+      const heading = formatDayHeading(item.created_at) || "—";
+      if (!groups.has(heading)) groups.set(heading, []);
+      groups.get(heading).push(item);
+    }
+
+    const htmlParts = [];
+    for (const [heading, items] of groups.entries()) {
+      htmlParts.push(`<div class="history-day-heading">${escapeHtml(heading)}</div>`);
+      for (const item of items) {
+        htmlParts.push(renderCheckinCardHtml(item, staff));
+      }
+    }
+    els.historyFeed.innerHTML = htmlParts.join("");
+  }
+
+  // Экстренная карточка SOS — 103
+  function getSosSnapshot() {
+    const patientName = getActivePatientNameForCard();
+    const card = getMedcardForPatient(patientName) || {};
+    const scoped = getScopedCheckins();
+    const latest = scoped[0] || null;
+    const fallback = t("medcardNotSpecified");
+    const fullName = card.full_name || patientName || latest?.senior_name || t("defaultSenior");
+    const aiConclusion = latest
+      ? pickLocalizedField(latest, isStaff() ? "clinical_summary" : "summary") ||
+        pickLocalizedField(latest, "summary") ||
+        t("sosNoAiYet")
+      : t("sosNoAiYet");
+
+    return {
+      photoUrl: card.photo_url || "",
+      fullName,
+      age: card.age ? String(card.age) : "—",
+      bloodType: card.blood_type || "—",
+      address: card.address || fallback,
+      allergies: card.allergies || fallback,
+      medications: card.medications || fallback,
+      aiConclusion,
+      latestTime: latest ? formatDateTime(latest.created_at) : "",
+    };
+  }
+
+  function openSosModal() {
+    if (!els.sosModalOverlay) return;
+    const snap = getSosSnapshot();
+    setPhotoAvatar(els.sosPhotoImg, els.sosPhotoInitials, snap.photoUrl, snap.fullName);
+    els.sosFullname.textContent = snap.fullName;
+    els.sosAge.textContent = snap.age;
+    els.sosBlood.textContent = snap.bloodType;
+    els.sosAddress.textContent = snap.address;
+    els.sosAllergies.textContent = snap.allergies;
+    els.sosMeds.textContent = snap.medications;
+    els.sosLatestAi.textContent = snap.latestTime
+      ? `[${snap.latestTime}] ${snap.aiConclusion}`
+      : snap.aiConclusion;
+
+    els.sosModalOverlay.classList.add("is-open");
+    els.sosModalOverlay.setAttribute("aria-hidden", "false");
+    document.body.classList.add("drawer-open");
+  }
+
+  function closeSosModal() {
+    if (!els.sosModalOverlay) return;
+    els.sosModalOverlay.classList.remove("is-open");
+    els.sosModalOverlay.setAttribute("aria-hidden", "true");
+    document.body.classList.remove("drawer-open");
+  }
+
+  async function copySosSummary() {
+    const snap = getSosSnapshot();
+    const lines =
+      state.lang === "ru"
+        ? [
+            `🚨 ЭКСТРЕННАЯ СВОДКА (103) — Senior Companion`,
+            `Пациент: ${snap.fullName}`,
+            `Возраст: ${snap.age} | Группа крови: ${snap.bloodType}`,
+            `Адрес: ${snap.address}`,
+            `Аллергии на лекарства: ${snap.allergies}`,
+            `Принимаемые лекарства: ${snap.medications}`,
+            `Последнее заключение ИИ: ${snap.latestTime ? `[${snap.latestTime}] ` : ""}${snap.aiConclusion}`,
+          ]
+        : [
+            `🚨 ШҰҒЫЛ ҚОРЫТЫНДЫ (103) — Senior Companion`,
+            `Пациент: ${snap.fullName}`,
+            `Жасы: ${snap.age} | Қан тобы: ${snap.bloodType}`,
+            `Мекенжайы: ${snap.address}`,
+            `Дәрілерге аллергия: ${snap.allergies}`,
+            `Қабылдайтын дәрілер: ${snap.medications}`,
+            `ЖИ-дің соңғы қорытындысы: ${snap.latestTime ? `[${snap.latestTime}] ` : ""}${snap.aiConclusion}`,
+          ];
+    const text = lines.join("\n");
+    try {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        await navigator.clipboard.writeText(text);
+      } else {
+        const ta = document.createElement("textarea");
+        ta.value = text;
+        document.body.appendChild(ta);
+        ta.select();
+        document.execCommand("copy");
+        document.body.removeChild(ta);
+      }
+      showToast(t("sosCopiedToast"));
+    } catch (_) {
+      showToast(t("sosCopiedToast"));
+    }
   }
 
   function renderAll() {
@@ -1212,6 +1976,9 @@
     renderCarePlans();
     renderContacts();
     renderFeed();
+    renderMedcard();
+    renderHistory();
+    updateSoundToggleUi();
   }
 
   function stopPolling() {
@@ -1269,12 +2036,20 @@
         if (newlyArrived.length > 0 || scopedData.length !== state.checkins.length) {
           if (newlyArrived.length > 0) {
             state.newestId = newlyArrived[0].id;
+            const hasAlert = newlyArrived.some(
+              (i) => (i.risk_level === "yellow" || i.risk_level === "red") && !isCheckinResolved(i)
+            );
+            if (hasAlert && isStaff() && state.soundEnabled) {
+              playAlertTone("alarm");
+            }
             showToast(`${t("toastNewCheckin")} ${newlyArrived[0].senior_name || t("defaultSenior")}`);
           }
           state.checkins = scopedData;
           renderStaffPatientsBar();
           renderSummary();
           renderFeed();
+          renderHistory();
+          updateSoundToggleUi();
         }
       } catch (_) {}
     }, 4000);
@@ -1290,8 +2065,26 @@
           .order("scheduled_time", { ascending: true });
         if (!error && Array.isArray(data)) state.carePlans = data;
       } catch (_) {}
+
+      // Загружаем всех пациентов из таблицы profiles (Аяулы, Қамар и остальные)
+      try {
+        const { data, error } = await state.supabaseClient
+          .from("profiles")
+          .select("patient_name, full_name, role");
+        if (!error && Array.isArray(data)) {
+          const names = [];
+          for (const row of data) {
+            const pName = String(row.patient_name || "").trim();
+            if (pName && !WILDCARD_PATIENTS.has(pName.toLowerCase())) {
+              names.push(pName);
+            }
+          }
+          state.profilePatients = names;
+        }
+      } catch (_) {}
     } else {
       state.carePlans = [];
+      state.profilePatients = [];
     }
 
     try {
@@ -1302,9 +2095,23 @@
       if (!error && Array.isArray(data)) state.contacts = data;
     } catch (_) {}
 
+    // Загружаем медкарты (из Supabase + резервный кеш localStorage)
+    const mergedCards = { ...loadLocalMedcards() };
+    try {
+      const { data, error } = await state.supabaseClient.from("medical_cards").select("*");
+      if (!error && Array.isArray(data)) {
+        for (const row of data) {
+          const key = normalizePatientKey(row.patient_name);
+          if (key) mergedCards[key] = row;
+        }
+      }
+    } catch (_) {}
+    state.medicalCards = mergedCards;
+
     renderStaffPatientsBar();
     renderCarePlans();
     renderContacts();
+    renderMedcard();
   }
 
   async function resolveRelativePatientByEmail(client, email) {
@@ -1462,9 +2269,19 @@
               if (!state.checkins.some((c) => c.id === incoming.id)) {
                 state.newestId = incoming.id;
                 state.checkins.unshift(incoming);
+                if (
+                  isStaff() &&
+                  state.soundEnabled &&
+                  (incoming.risk_level === "yellow" || incoming.risk_level === "red") &&
+                  !isCheckinResolved(incoming)
+                ) {
+                  playAlertTone("alarm");
+                }
                 renderStaffPatientsBar();
                 renderSummary();
                 renderFeed();
+                renderHistory();
+                updateSoundToggleUi();
                 showToast(`${t("toastNewCheckin")} ${incoming.senior_name || t("defaultSenior")}`);
               }
             }
@@ -1569,11 +2386,30 @@
     showAuthScreen();
   }
 
-  // CRUD: care_plans (поддержка нескольких временных слотов за одно сохранение)
+  // CRUD: care_plans (поддержка нескольких временных слотов и режима «Күн сайын / Бір реттік»)
+  function getSelectedScheduleType() {
+    const checked = els.carePlanForm.querySelector('input[name="plan-schedule-type"]:checked');
+    return checked && checked.value === "once" ? "once" : "daily";
+  }
+
+  function syncPlanScheduleModeUi() {
+    if (!els.planDateField || !els.planDateInput) return;
+    const isOnce = getSelectedScheduleType() === "once";
+    els.planDateField.classList.toggle("hidden", !isOnce);
+    els.planDateInput.required = isOnce;
+    if (isOnce && !els.planDateInput.value) {
+      els.planDateInput.value = new Date().toISOString().slice(0, 10);
+    }
+  }
+
   function resetCarePlanForm() {
     els.planEditId.value = "";
     els.carePlanForm.reset();
     els.planLangInput.value = "kk";
+    const dailyRadio = els.carePlanForm.querySelector('input[name="plan-schedule-type"][value="daily"]');
+    if (dailyRadio) dailyRadio.checked = true;
+    if (els.planDateInput) els.planDateInput.value = "";
+    syncPlanScheduleModeUi();
     if (state.profile) els.planStaffInput.value = state.profile.full_name || "";
     setPlanSlots([{ time: "09:00", meds: "", scenario: "" }]);
     els.addPlanSlotBtn.classList.remove("hidden");
@@ -1591,6 +2427,9 @@
     const patient_name = els.planPatientInput.value.trim();
     const patient_chat_id = els.planPatientChatIdInput.value.trim();
     const language = els.planLangInput.value || "kk";
+    const schedule_type = getSelectedScheduleType();
+    const scheduled_date =
+      schedule_type === "once" && els.planDateInput ? els.planDateInput.value.trim() || null : null;
     const slots = readPlanSlots().filter((s) => s.scheduled_time && s.scenario_prompt);
 
     if (!staff_name || !patient_name || !patient_chat_id || slots.length === 0) return;
@@ -1598,19 +2437,29 @@
     try {
       if (editId) {
         const slot = slots[0];
-        const { error } = await state.supabaseClient
+        const updatePayload = {
+          staff_name,
+          patient_name,
+          patient_chat_id,
+          language,
+          schedule_type,
+          scheduled_date,
+          scheduled_time: slot.scheduled_time,
+          medication_list: slot.medication_list,
+          scenario_prompt: slot.scenario_prompt,
+          is_active: true,
+        };
+        let { error } = await state.supabaseClient
           .from("care_plans")
-          .update({
-            staff_name,
-            patient_name,
-            patient_chat_id,
-            language,
-            scheduled_time: slot.scheduled_time,
-            medication_list: slot.medication_list,
-            scenario_prompt: slot.scenario_prompt,
-            is_active: true,
-          })
+          .update(updatePayload)
           .eq("id", editId);
+        if (error && /schedule_type|scheduled_date/i.test(error.message || "")) {
+          const { schedule_type: _st, scheduled_date: _sd, ...fallbackPayload } = updatePayload;
+          ({ error } = await state.supabaseClient
+            .from("care_plans")
+            .update(fallbackPayload)
+            .eq("id", editId));
+        }
         if (error) throw error;
         showToast(t("toastPlanUpdated"));
       } else {
@@ -1620,12 +2469,18 @@
           patient_name,
           patient_chat_id,
           language,
+          schedule_type,
+          scheduled_date,
           scheduled_time: slot.scheduled_time,
           medication_list: slot.medication_list,
           scenario_prompt: slot.scenario_prompt,
           is_active: true,
         }));
-        const { error } = await state.supabaseClient.from("care_plans").insert(rows);
+        let { error } = await state.supabaseClient.from("care_plans").insert(rows);
+        if (error && /schedule_type|scheduled_date/i.test(error.message || "")) {
+          const fallbackRows = rows.map(({ schedule_type: _st, scheduled_date: _sd, ...rest }) => rest);
+          ({ error } = await state.supabaseClient.from("care_plans").insert(fallbackRows));
+        }
         if (error) throw error;
         showToast(`${t("toastPlansSaved")} ${rows.length}`);
       }
@@ -1646,6 +2501,13 @@
       els.planPatientInput.value = target.patient_name || "";
       els.planPatientChatIdInput.value = target.patient_chat_id || "";
       els.planLangInput.value = target.language || "kk";
+      const modeVal = target.schedule_type === "once" ? "once" : "daily";
+      const modeRadio = els.carePlanForm.querySelector(
+        `input[name="plan-schedule-type"][value="${modeVal}"]`
+      );
+      if (modeRadio) modeRadio.checked = true;
+      if (els.planDateInput) els.planDateInput.value = target.scheduled_date || "";
+      syncPlanScheduleModeUi();
       setPlanSlots([
         {
           time: (target.scheduled_time || "09:00").slice(0, 5),
@@ -1758,6 +2620,46 @@
   els.signupForm.addEventListener("submit", handleSignupSubmit);
   els.logoutBtn.addEventListener("click", handleLogout);
 
+  // Вкладки (Басты бет / Медкарта / Тарих)
+  els.navTabs.forEach((btn) => {
+    btn.addEventListener("click", () => switchTab(btn.dataset.tab || "home"));
+  });
+
+  // Поиск по списку пациентов и по истории
+  if (els.staffPatientSearch) {
+    els.staffPatientSearch.addEventListener("input", () => {
+      state.patientSearch = els.staffPatientSearch.value || "";
+      renderStaffPatientsBar();
+    });
+  }
+  if (els.historySearchInput) {
+    els.historySearchInput.addEventListener("input", () => {
+      state.historySearch = els.historySearchInput.value || "";
+      renderHistory();
+    });
+  }
+
+  // Переключатель режима расписания (Күн сайын / Бір реттік)
+  els.carePlanForm.querySelectorAll('input[name="plan-schedule-type"]').forEach((radio) => {
+    radio.addEventListener("change", syncPlanScheduleModeUi);
+  });
+
+  // Медкарта (редактирование и фото для медперсонала)
+  if (els.medcardEditBtn) els.medcardEditBtn.addEventListener("click", openMedcardEdit);
+  if (els.medcardCancelBtn) els.medcardCancelBtn.addEventListener("click", closeMedcardEdit);
+  if (els.medcardEditForm) els.medcardEditForm.addEventListener("submit", handleMedcardSubmit);
+  if (els.medcardPhotoInput) els.medcardPhotoInput.addEventListener("change", handleMedcardPhotoChange);
+
+  // Экстренная кнопка SOS — 103
+  if (els.sosBtn) els.sosBtn.addEventListener("click", openSosModal);
+  if (els.sosModalClose) els.sosModalClose.addEventListener("click", closeSosModal);
+  if (els.sosModalOverlay) {
+    els.sosModalOverlay.addEventListener("click", (event) => {
+      if (event.target === els.sosModalOverlay) closeSosModal();
+    });
+  }
+  if (els.sosCopyBtn) els.sosCopyBtn.addEventListener("click", copySosSummary);
+
   els.addPlanSlotBtn.addEventListener("click", addPlanSlot);
   els.planSlotsContainer.addEventListener("click", (event) => {
     const btn = event.target.closest(".slot-remove-btn");
@@ -1779,6 +2681,8 @@
     renderCarePlans();
     renderContacts();
     renderFeed();
+    renderMedcard();
+    renderHistory();
   });
 
   els.carePlanForm.addEventListener("submit", handleCarePlanSubmit);
@@ -1816,8 +2720,10 @@
     });
   }
   document.addEventListener("keydown", (event) => {
-    if (
-      event.key === "Escape" &&
+    if (event.key !== "Escape") return;
+    if (els.sosModalOverlay && els.sosModalOverlay.classList.contains("is-open")) {
+      closeSosModal();
+    } else if (
       els.settingsDrawerOverlay &&
       els.settingsDrawerOverlay.classList.contains("is-open")
     ) {
@@ -1830,6 +2736,37 @@
     const btn = event.target.closest("[data-contact-action]");
     if (btn) handleContactAction(btn.dataset.contactAction, btn.dataset.id);
   });
+
+  // Колокольчик звуковых уведомлений (Медперсонал)
+  if (els.soundToggleBtn) {
+    els.soundToggleBtn.addEventListener("click", (event) => {
+      event.preventDefault();
+      event.stopPropagation();
+      state.soundEnabled = !state.soundEnabled;
+      safeStorageSet(STORAGE_SOUND_KEY, state.soundEnabled ? "on" : "off");
+      updateSoundToggleUi();
+      if (state.soundEnabled) {
+        playAlertTone("test");
+        showToast(t("soundOn"));
+      } else {
+        showToast(t("soundOff"));
+      }
+    });
+  }
+
+  // Ручное закрытие тревоги («Қаралды / Снять тревогу») на Главной и в Истории
+  if (els.reportsFeed) {
+    els.reportsFeed.addEventListener("click", (event) => {
+      const btn = event.target.closest("[data-resolve-id]");
+      if (btn) handleResolveCheckin(btn.dataset.resolveId);
+    });
+  }
+  if (els.historyFeed) {
+    els.historyFeed.addEventListener("click", (event) => {
+      const btn = event.target.closest("[data-resolve-id]");
+      if (btn) handleResolveCheckin(btn.dataset.resolveId);
+    });
+  }
 
   els.filterBtns.forEach((btn) => {
     btn.addEventListener("click", () => {
@@ -1845,6 +2782,9 @@
 
   async function init() {
     applyStaticTranslations();
+    syncPlanScheduleModeUi();
+    updateSoundToggleUi();
+    switchTab("home");
     const client = getSupabaseClient();
     if (!client) {
       showAuthScreen();
